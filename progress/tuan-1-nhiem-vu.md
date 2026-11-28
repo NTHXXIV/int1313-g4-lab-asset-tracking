@@ -73,6 +73,7 @@ Ai cần làm gì, nói bằng lời của người dùng.
 
 ## 8. Câu hỏi / giả định
 - Giả định: một cuốn sách chỉ có một bản. (Cần hỏi lại nhóm.)
+- Câu hỏi: nếu một độc giả mượn lại cùng một cuốn nhiều lần thì liên kết M:N "mượn" có còn đủ không? (Gợi ý: Elmasri chương 3, một cặp thực thể chỉ có một thể hiện liên kết.)
 
 ## Góp ý (người đọc lại ghi vào đây)
 ```
