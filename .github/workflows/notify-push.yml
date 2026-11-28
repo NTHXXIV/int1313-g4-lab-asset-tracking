@@ -1,0 +1,23 @@
+name: Notify pushes
+
+on:
+  push:
+    branches: [main]
+    paths: ["01-requirements/**", "02-design/**", "03-sql/**", "04-app/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Post to Zalo
+        env:
+          ZALO_BOT_TOKEN: ${{ secrets.ZALO_BOT_TOKEN }}
+          ZALO_CHAT_ID: ${{ secrets.ZALO_CHAT_ID }}
+          ZALO_ENABLED: ${{ vars.ZALO_ENABLED }}   # repo variable; anything but "true" keeps Zalo off
+        run: python3 .github/scripts/notify_push.py

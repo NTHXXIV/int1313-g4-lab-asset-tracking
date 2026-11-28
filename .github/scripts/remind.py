@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Saturday deadline reminder: open a GitHub issue and post it to the Zalo group.
+"""Weekly reminders for the Zalo group.
 
-  python3 .github/scripts/remind.py --dry-run --date 2026-12-05
+  deadline (Saturday): open a GitHub issue with the week's checklist and post it to Zalo
+  start    (Sunday):   post one message per member with their tasks for the week
+
+  python3 .github/scripts/remind.py deadline --dry-run --date 2026-12-05
+  python3 .github/scripts/remind.py start --dry-run --date 2026-11-29
 
 Env (set by the workflow):
   GITHUB_TOKEN, GITHUB_REPOSITORY   create the issue
@@ -50,6 +54,45 @@ WEEKS = {
 }
 
 
+# week -> member -> tasks (who / what / where only; how is up to the member)
+TASKS = {
+    1: {
+        "Hiếu": ["Viết file mảng con người: 01-requirements/mang-a-con-nguoi.md",
+                 "Đọc và góp ý file mảng của Điệp",
+                 "Ghép và nộp báo cáo v1 + v2.1"],
+        "Điệp": ["Viết file mảng tài trợ: 01-requirements/mang-b-tai-tro.md",
+                 "Đọc và góp ý file mảng của Bươc",
+                 "Vẽ sơ đồ EER chung: 02-design/"],
+        "Bươc": ["Viết file mảng phòng lab: 01-requirements/mang-c-phong-lab.md",
+                 "Đọc và góp ý file mảng của Hiếu",
+                 "Cài PostgreSQL, viết hướng dẫn cài: 03-sql/"],
+    },
+    2: {
+        "Hiếu": ["Ánh xạ và chuẩn hóa các bảng mảng con người",
+                 "Ghép và nộp báo cáo v2.2"],
+        "Điệp": ["Ánh xạ và chuẩn hóa các bảng mảng tài trợ",
+                 "Từ điển dữ liệu chung, Phụ lục Ánh xạ"],
+        "Bươc": ["Ánh xạ và chuẩn hóa các bảng mảng phòng lab"],
+    },
+    3: {
+        "Hiếu": ["Lệnh tạo bảng mảng con người, ít nhất 4 truy vấn có dùng bảng mảng khác",
+                 "View lịch sử ra vào, phân quyền GRANT/REVOKE, kiểm tra hiệu năng",
+                 "Khung ứng dụng, ghép và nộp v3"],
+        "Điệp": ["Lệnh tạo bảng mảng tài trợ, ít nhất 4 truy vấn có dùng bảng mảng khác",
+                 "View ngân sách theo khoản tài trợ"],
+        "Bươc": ["Dữ liệu mẫu chung (đầu tuần)",
+                 "Lệnh tạo bảng mảng phòng lab, ít nhất 4 truy vấn có dùng bảng mảng khác",
+                 "2 trigger, chạy thử toàn bộ SQL, kiểm tra ràng buộc"],
+    },
+    4: {
+        "Hiếu": ["Màn hình cho mảng con người", "Ghép ứng dụng, nộp bản cuối"],
+        "Điệp": ["Màn hình cho mảng tài trợ"],
+        "Bươc": ["Màn hình cho mảng phòng lab", "Chạy thử toàn bộ lần cuối"],
+    },
+}
+EVERYONE = {4: "Cả nhóm: tập bảo vệ, đánh giá chéo"}
+
+
 def week_of(day):
     week = (day - WEEK1_START).days // 7 + 1
     return week if week in WEEKS else None
@@ -85,6 +128,25 @@ def build_deadline(week, stamp):
         "Hạn chót 23h59 hôm nay. Làm xong phần nào đẩy lên phần đó, CN để bù."
     )
     return title, body, zalo
+
+
+def build_week_start(week, day):
+    """One Zalo message per member, so each person sees only their own tasks."""
+    phase, _ = WEEKS[week]
+    end = (day + timedelta(days=6)).strftime("%d/%m")
+    repo = os.environ.get("GITHUB_REPOSITORY", "NTHXXIV/int1313-g4-lab-asset-tracking")
+    sheet = f"progress/tuan-{week}-nhiem-vu.md"
+    detail = sheet if os.path.exists(sheet) else "progress/ke-hoach-nhom.md"
+    messages = []
+    for name, _area in MEMBERS:
+        lines = "\n".join(f"• {t}" for t in TASKS[week][name])
+        extra = f"\n• {EVERYONE[week]}" if week in EVERYONE else ""
+        messages.append(
+            f"📋 [CSDL N4] Tuần {week} – {name}\n"
+            f"Giai đoạn: {phase}\n{lines}{extra}\n"
+            f"Hạn chót 23h59 T7 {end}. Chi tiết: https://github.com/{repo}/blob/main/{detail}"
+        )
+    return messages
 
 
 def post_json(url, payload, headers=None):
@@ -134,6 +196,7 @@ def send_zalo(text):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("kind", choices=["deadline", "start"])
     parser.add_argument("--date", help="YYYY-MM-DD, default: today in Vietnam")
     parser.add_argument("--dry-run", action="store_true", help="print instead of sending")
     args = parser.parse_args()
@@ -141,6 +204,17 @@ def main():
     day = date.fromisoformat(args.date) if args.date else datetime.now(VN_TZ).date()
     stamp = day.strftime("%d/%m")
     week = week_of(day)
+    if args.kind == "start":
+        if not week:
+            print(f"{day}: outside the project schedule, nothing to send")
+            return
+        for text in build_week_start(week, day):
+            if args.dry_run:
+                print(f"ZALO:\n{text}\n")
+            else:
+                send_zalo(text)
+        return
+
     if day == PLAN_DAY:
         title, body, zalo = build_plan_day(stamp)
     elif week:

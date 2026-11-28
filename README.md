@@ -31,4 +31,4 @@ Thành viên: Nguyễn Trung Hiếu, Nguyễn Anh Điệp, Y Bươc ÊBan.
 
 ## Reminders (GitHub Actions + Zalo)
 
-`.github/workflows/reminders.yml` runs `.github/scripts/remind.py` every Saturday at 20:07 Vietnam time: it opens a GitHub issue with the week's checklist and posts it to the Zalo group. Secrets: `ZALO_BOT_TOKEN`, `ZALO_CHAT_ID`. Repo variable `ZALO_ENABLED=true` turns Zalo on. The schedule in `remind.py` mirrors `progress/ke-hoach-nhom.md`: update both together.
+`.github/workflows/reminders.yml` runs `.github/scripts/remind.py`: Sunday 08:07 Vietnam time it posts one message per member with their tasks for the week; Saturday 20:07 it opens a GitHub issue with the week's checklist and posts the deadline reminder. `.github/workflows/notify-push.yml` posts a short message when someone pushes files under `01-requirements/`, `02-design/`, `03-sql/` or `04-app/`. Secrets: `ZALO_BOT_TOKEN`, `ZALO_CHAT_ID`. Repo variable `ZALO_ENABLED=true` turns Zalo on. The schedule in `remind.py` mirrors `progress/ke-hoach-nhom.md`: update both together.
