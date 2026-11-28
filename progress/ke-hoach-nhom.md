@@ -17,7 +17,7 @@ Mỗi người lo một mảng từ đầu đến cuối, thêm một việc chu
 MSSV và email không lưu trong repo; Hiếu giữ bản riêng để điền bìa báo cáo.
 
 **Bảng dự kiến của từng mảng** (chốt lại sau tuần 1)
-- Con người: người (phân lớp sinh viên / giảng viên / nhân viên, có thể chồng lấn), khoa, chứng chỉ, khóa huấn luyện, nhật ký ra vào.
+- Con người: người (sinh viên, giảng viên, nhân viên), khoa, chứng chỉ, khóa huấn luyện, nhật ký ra vào.
 - Tài trợ: nguồn tài trợ, khoản tài trợ, dự án, thành viên dự án, chi tiêu, thiết bị, mượn trả, bảo trì.
 - Phòng lab: phòng thí nghiệm, loại nguy hiểm, hóa chất, tồn kho, phiếu xuất hóa chất.
 
@@ -40,7 +40,7 @@ Mỗi tuần một giai đoạn, ai làm phần mảng nấy. Tuần chạy từ
 ## 3. Chi tiết từng tuần (đối chiếu yêu cầu giảng viên)
 
 ### Tuần 1 – Thiết kế khái niệm (báo cáo mục 1, 2.1)
-- Mỗi người: yêu cầu chức năng, phi chức năng và quy tắc nghiệp vụ cho mảng của mình (đánh số `BR-01`, `BR-02`, …).
+- Mỗi người: yêu cầu chức năng, phi chức năng và quy tắc nghiệp vụ cho mảng của mình (đánh số theo mảng: `BR-A01`, `BR-B01`, `BR-C01`, …).
 - Điệp: vẽ sơ đồ EER chung, có phân lớp / tổng quát hóa.
 - Hiếu: ghép mục 1 và 2.1, viết giới thiệu tóm tắt, nộp v1 + v2.1.
 
