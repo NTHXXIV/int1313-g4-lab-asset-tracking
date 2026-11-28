@@ -39,4 +39,4 @@ Zalo setup (once, by TV1):
 3. In the group, mention the bot once (`@BotName hi`). Then read the group's `chat.id` from `https://bot-api.zaloplatforms.com/bot<TOKEN>/getUpdates`.
 4. Save both values as repository secrets: `gh secret set ZALO_BOT_TOKEN` and `gh secret set ZALO_CHAT_ID`.
 
-Without these secrets, the workflow still opens the issues and skips Zalo. The schedule in `remind.py` mirrors `progress/ke-hoach-nhom.md`: update both together.
+Zalo sending is **off** until the repo variable `ZALO_ENABLED` is `true` (Settings → Secrets and variables → Actions → Variables). While off, the run log shows a preview of the message. Without these secrets, the workflow still opens the issues and skips Zalo. The schedule in `remind.py` mirrors `progress/ke-hoach-nhom.md`: update both together.

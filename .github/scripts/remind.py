@@ -7,6 +7,7 @@
 Env (set by the workflow):
   GITHUB_TOKEN, GITHUB_REPOSITORY   create the issue
   ZALO_BOT_TOKEN, ZALO_CHAT_ID      optional; skip Zalo when missing
+  ZALO_ENABLED                      must be "true" to send; otherwise only print a preview
 
 Messages are in Vietnamese because the team works in Vietnamese.
 The schedule mirrors progress/ke-hoach-nhom.md; update both together.
@@ -128,6 +129,9 @@ def create_issue(title, body):
 
 
 def send_zalo(text):
+    if os.environ.get("ZALO_ENABLED") != "true":
+        print("Zalo: disabled (repo variable ZALO_ENABLED is not 'true'). Preview:\n" + text)
+        return
     token, chat_id = os.environ.get("ZALO_BOT_TOKEN"), os.environ.get("ZALO_CHAT_ID")
     if not token or not chat_id:
         print("Zalo: ZALO_BOT_TOKEN or ZALO_CHAT_ID not set, skipped")
