@@ -23,9 +23,7 @@ Sản phẩm nộp: báo cáo **v1 + v2.1** (mục 1.1, 1.2, 2.1 và giới thi�
 | Bươc | Cài PostgreSQL trên máy mình, viết hướng dẫn cài ngắn cho cả nhóm (dùng từ tuần 2–3) | `03-sql/HUONG-DAN-CAI-DAT.md` |
 | Hiếu | Ghép vào báo cáo mẫu (mục 1.1, 1.2, 2.1, tóm tắt 200 từ), nộp v1 + v2.1, viết `progress/tuan-1.md`, gửi câu hỏi cho giảng viên | `report/`, `progress/` |
 
-**Hai câu hỏi cả nhóm cần chốt khi vẽ sơ đồ** (trả lời trong Zalo, có lý do):
-- Một người có thể vừa là sinh viên vừa là giảng viên không? → phân lớp Người là **chồng lấn** hay **tách biệt**?
-- Thiết bị và hóa chất có nên gộp chung thành "Tài sản" không? Nếu có thì là **tổng quát hóa** gì?
+**Bắt buộc:** sơ đồ phải có ít nhất một **phân lớp / tổng quát hóa** (giảng viên yêu cầu). Điệp đề xuất chỗ nào, cả nhóm góp ý trong Zalo.
 
 ## Chưa dùng git?
 
