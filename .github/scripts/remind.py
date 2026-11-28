@@ -59,12 +59,10 @@ def build_plan_day(stamp):
     title = f"[Tuần 0] Chốt phân công {stamp}"
     body = (
         "Tuần 1 bắt đầu Chủ nhật 29/11.\n\n"
-        "- [ ] Góp ý và chốt phân công (`progress/ke-hoach-nhom.md`)\n"
-        "- [ ] Điệp, Bươc gửi tên tài khoản GitHub\n"
-        "- [ ] Gửi câu hỏi cho giảng viên (`01-requirements/quy-dinh-do-an.md` mục 7)\n"
-        "- [ ] Đọc qua chương 3–4 sách Elmasri (ER/EER)"
+        "- Phân công: `progress/ke-hoach-nhom.md`\n"
+        "- Nhiệm vụ tuần 1: `progress/tuan-1-nhiem-vu.md`"
     )
-    zalo = "📋 [CSDL N4] Tuần 1 bắt đầu từ mai (CN 29/11). Hôm nay chốt phân công và gửi tên GitHub."
+    zalo = "📋 [CSDL N4] Tuần 1 bắt đầu từ mai (CN 29/11)."
     return title, body, zalo
 
 

@@ -27,7 +27,7 @@ Mỗi tuần một giai đoạn, ai làm phần mảng nấy. Tuần chạy từ
 
 | Tuần | Thời gian | Giai đoạn | Phiên bản nộp |
 |---|---|---|---|
-| 0 | 28/11 | Chốt phân công, gửi câu hỏi cho giảng viên | – |
+| 0 | 28/11 | Chốt phân công | – |
 | 1 | 29/11–05/12 | Xác định cần lưu gì, ràng buộc gì, rồi vẽ sơ đồ EER | v1 + v2.1 |
 | 2 | 06/12–12/12 | Chuyển sơ đồ thành bảng, chuẩn hóa | v2.2 |
 | 3 | 13/12–19/12 | Viết SQL (dữ liệu mẫu, truy vấn, trigger, view) | v3 |
@@ -80,8 +80,4 @@ Hiếu viết `progress/tuan-N.md` sau mỗi hạn nộp: đã xong, chưa xong,
 
 ## 6. Việc còn mở
 
-- [ ] Gửi câu hỏi cho giảng viên (`01-requirements/quy-dinh-do-an.md`, mục 7), quan trọng nhất là hạn cuối.
-- [ ] Điệp, Bươc gửi tên tài khoản GitHub để vào repo.
-- [ ] Xác nhận lại email và lớp của từng người (Hiếu kiểm tra với bản riêng).
 - [ ] Chọn backend (Python/Flask, Node.js hoặc Java), trước tuần 3.
-- [ ] Hiếu: công cụ ghép báo cáo từ Markdown sang mẫu Word (`tools/`), xong trước khi nộp v1. Dự phòng: điền tay vào bản sao mẫu.
