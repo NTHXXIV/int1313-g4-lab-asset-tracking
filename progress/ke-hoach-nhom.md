@@ -71,6 +71,8 @@ Mỗi tuần một giai đoạn, ai làm phần mảng nấy. Tuần chạy từ
 - Mỗi người tự đẩy phần của mình lên GitHub (để có lịch sử ai làm gì).
 - Được dùng AI để học: tự làm nháp trước, không nộp thứ mình không tự giải thích được.
 
+**Cách giao việc** (khi viết nhiệm vụ tuần): chỉ nói rõ 4 thứ: **ai làm, làm ra cái gì, để ở đâu, hạn khi nào**, cộng với yêu cầu bắt buộc từ giảng viên. Còn làm thế nào thì để người làm tự quyết.
+
 ## 5. Báo cáo tiến độ hằng tuần (giảng viên yêu cầu)
 
 Hiếu viết `progress/tuan-N.md` sau mỗi hạn nộp: đã xong, chưa xong, ai làm phần nào, ai làm giúp ai, phần nào có dùng AI.
