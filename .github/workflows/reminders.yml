@@ -27,6 +27,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ZALO_BOT_TOKEN: ${{ secrets.ZALO_BOT_TOKEN }}
           ZALO_CHAT_ID: ${{ secrets.ZALO_CHAT_ID }}
-          ZALO_ENABLED: ${{ vars.ZALO_ENABLED }}   # off until the team approves the messages
+          # Off until the team approves the messages. Set as a repo variable or secret.
+          ZALO_ENABLED: ${{ vars.ZALO_ENABLED || secrets.ZALO_ENABLED }}
           INPUT_DATE: ${{ inputs.date }}
         run: python3 .github/scripts/remind.py ${INPUT_DATE:+--date "$INPUT_DATE"}

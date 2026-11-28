@@ -79,7 +79,8 @@ def build_deadline(week, stamp):
         f"**Phần riêng**\n{own}\n\n"
         f"**Việc chung**\n{tasks}\n"
         f"- [ ] Hiếu: báo cáo tiến độ `progress/tuan-{week}.md` (ai làm phần nào, ai làm giúp)\n\n"
-        "Phần của ai thì người đó phải giải thích được, vì lúc bảo vệ sẽ bị hỏi riêng từng người."
+        "Phần của ai thì người đó phải giải thích được, vì lúc bảo vệ sẽ bị hỏi riêng từng người.\n"
+        "Đánh giá chéo (15%) xét phần đóng góp của từng người vào điểm nhóm, nên báo cáo tiến độ cần ghi rõ ai làm gì."
     )
     zalo = (
         f"📝 [CSDL N4] Tuần {week}: {phase}\n"
@@ -116,7 +117,7 @@ def create_issue(title, body):
 
 
 def send_zalo(text):
-    if os.environ.get("ZALO_ENABLED") != "true":
+    if os.environ.get("ZALO_ENABLED", "").strip().lower() != "true":
         print("Zalo: disabled (repo variable ZALO_ENABLED is not 'true'). Preview:\n" + text)
         return
     token, chat_id = os.environ.get("ZALO_BOT_TOKEN"), os.environ.get("ZALO_CHAT_ID")

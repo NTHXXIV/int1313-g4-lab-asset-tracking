@@ -76,6 +76,7 @@ Mỗi tuần một giai đoạn, ai làm phần mảng nấy. Tuần chạy từ
 ## 5. Báo cáo tiến độ hằng tuần (giảng viên yêu cầu)
 
 Hiếu viết `progress/tuan-N.md` sau mỗi hạn nộp: đã xong, chưa xong, ai làm phần nào, ai làm giúp ai, phần nào có dùng AI.
+Đây cũng là bằng chứng cho đánh giá chéo (15%), vì giảng viên xét phần đóng góp của từng người vào điểm nhóm.
 
 ## 6. Việc còn mở
 

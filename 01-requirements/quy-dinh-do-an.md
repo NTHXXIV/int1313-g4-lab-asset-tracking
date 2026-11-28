@@ -35,7 +35,7 @@ Lịch gốc là 12 tuần. Nhóm bắt đầu trễ nên rút còn **1 giai đo
 
 **Điểm cá nhân – 30%**
 - Bảo vệ SQL cá nhân (15%): mỗi người phải viết hoặc giải thích một truy vấn phức tạp / thao tác sửa dữ liệu **ngay tại chỗ**.
-- Đánh giá chéo (15%): đánh giá phần đóng góp của từng người.
+- Đánh giá chéo (15%): đánh giá phần đóng góp của từng người. Bản tiếng Anh ghi rõ hơn: đánh giá "phần của cá nhân trong điểm nhóm", tức có thể ảnh hưởng cả phần điểm nhóm của người đó.
 
 > ⚠️ Hai cách tính điểm không khớp nhau (bảng giai đoạn 20/20/30/30 và phần đánh giá 70/30). Cần hỏi giảng viên (mục 7).
 
