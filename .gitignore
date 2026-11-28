@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Personal AI / editor settings (each member keeps their own)
+.claude/
+CLAUDE.local.md
+.vscode/
+.idea/
+
+# Secrets: database passwords, connection strings
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node.js
+node_modules/
+
+# Word / Office lock and temp files
+~$*
+*.tmp
