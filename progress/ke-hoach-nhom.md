@@ -1,119 +1,84 @@
-# Kế hoạch Nhóm G4 – Đồ án #4
+# Kế hoạch Nhóm 4 – Đồ án #4
 
-> Bản nháp, cần cả nhóm thống nhất.
+Chốt ngày 28/11/2026 (đã gửi nhóm qua Zalo).
 
-**Mục tiêu cuối cùng: cả 3 người nắm vững môn Cơ sở Dữ liệu.** Nộp đủ bài là điều kiện cần, chưa phải mục tiêu. Mọi cách chia việc và cách dùng AI bên dưới đều phục vụ mục tiêu này.
+**Mục tiêu cuối cùng: cả 3 người nắm vững môn Cơ sở Dữ liệu.** Nộp đủ bài là điều kiện cần, chưa phải mục tiêu.
 
-## 1. Thành viên
+## 1. Phân công
 
-Lớp D25TXCN04-B, nhóm G4, đề tài #4.
+Mỗi người lo một mảng từ đầu đến cuối, thêm một việc chung.
 
-| Mã | Họ tên | Phụ trách nghiệp vụ |
+| Thành viên | Mảng | Việc chung |
 |---|---|---|
-| TV1 | Nguyễn Trung Hiếu | Khu A – Con người, chứng chỉ, ra vào phòng |
-| TV2 | Nguyễn Anh Điệp | Khu B – Tài trợ & dự án nghiên cứu |
-| TV3 | Y Bươc ÊBan | Khu C – Phòng thí nghiệm, thiết bị, hóa chất |
+| Nguyễn Trung Hiếu | Con người, chứng chỉ an toàn, ra vào lab | Ghép bài, nộp, viết báo cáo tiến độ tuần |
+| Nguyễn Anh Điệp | Tài trợ, dự án, thiết bị | Vẽ sơ đồ, làm từ điển dữ liệu |
+| Y Bươc ÊBan | Phòng lab, hóa chất, tồn kho | Dữ liệu mẫu, chạy thử toàn bộ SQL |
 
-MSSV và email không lưu trong repo. TV1 giữ bản riêng để điền bìa báo cáo.
+MSSV và email không lưu trong repo; Hiếu giữ bản riêng để điền bìa báo cáo.
 
-## 2. Cách chia việc
+**Bảng dự kiến của từng mảng** (chốt lại sau tuần 1)
+- Con người: người (phân lớp sinh viên / giảng viên / nhân viên, có thể chồng lấn), khoa, chứng chỉ, khóa huấn luyện, nhật ký ra vào.
+- Tài trợ: nguồn tài trợ, khoản tài trợ, dự án, thành viên dự án, chi tiêu, thiết bị, mượn trả, bảo trì.
+- Phòng lab: phòng thí nghiệm, loại nguy hiểm, hóa chất, tồn kho, phiếu xuất hóa chất.
 
-Chia theo **hai chiều**:
+## 2. Lịch 4 tuần
 
-1. **Theo khu nghiệp vụ (cố định cả 4 tuần).** Mỗi người làm khu của mình từ yêu cầu → EER → bảng → SQL → giao diện. Nhờ vậy mỗi người hiểu sâu một khu từ đầu đến cuối.
-2. **Trưởng tuần (xoay vòng).** Mỗi tuần một người làm trưởng tuần: ghép phần của cả nhóm, giữ tính nhất quán, nộp phiên bản báo cáo, viết báo cáo tiến độ tuần.
+Mỗi tuần một giai đoạn, ai làm phần mảng nấy. Tuần chạy từ Chủ nhật đến Thứ Bảy.
 
-**Khu nghiệp vụ**
-- **Khu A – Con người & an toàn:** người dùng (sinh viên, giảng viên, nhân viên), chứng chỉ an toàn và hạn hiệu lực, khóa huấn luyện, nhật ký ra vào phòng thí nghiệm.
-- **Khu B – Tài trợ & dự án:** nguồn tài trợ, khoản tài trợ, dự án nghiên cứu, thành viên dự án, ngân sách và chi tiêu.
-- **Khu C – Tài sản phòng thí nghiệm:** phòng thí nghiệm, thiết bị (mượn/trả, bảo trì), kho hóa chất, mức độ nguy hiểm, tồn kho.
-- **Phần giao nhau** (cả nhóm cùng thiết kế ở tuần 1): "chỉ người có chứng chỉ còn hạn mới được lấy hóa chất nguy hiểm" (A + C); "thiết bị mua bằng khoản tài trợ nào" (B + C); "thành viên dự án là ai" (A + B).
+| Tuần | Thời gian | Giai đoạn | Phiên bản nộp |
+|---|---|---|---|
+| 0 | 28/11 | Chốt phân công, gửi câu hỏi cho giảng viên | – |
+| 1 | 29/11–05/12 | Xác định cần lưu gì, ràng buộc gì, rồi vẽ sơ đồ EER | v1 + v2.1 |
+| 2 | 06/12–12/12 | Chuyển sơ đồ thành bảng, chuẩn hóa | v2.2 |
+| 3 | 13/12–19/12 | Viết SQL (dữ liệu mẫu, truy vấn, trigger, view) | v3 |
+| 4 | 20/12–26/12 | Làm giao diện, tập bảo vệ, nộp bản cuối | Bản cuối |
 
-**Ứng viên EER**
-- Người (Person) → Sinh viên / Giảng viên / Nhân viên – có thể **chồng lấn** (nghiên cứu sinh vừa học vừa dạy).
-- Tài sản (Asset) → Thiết bị / Hóa chất – **tách biệt**.
+> Nếu giảng viên cho hạn cuối sớm hơn 26/12, cả nhóm dồn lịch lại.
 
-## 3. Lịch 4 tuần
+**Trong tuần:** làm xong phần nào đẩy lên phần đó, hạn chót **23h59 Thứ Bảy**. **Chủ nhật** để bù, ai trễ thì người rảnh làm giúp.
 
-Mỗi tuần chạy từ Chủ nhật đến Thứ Bảy. Hạn mỗi tuần: **Thứ Bảy 23:59**. Kiểm tra giữa chừng: **Thứ Năm 21:00**.
+## 3. Chi tiết từng tuần (đối chiếu yêu cầu giảng viên)
 
-| Tuần | Thời gian | Giai đoạn | Trưởng tuần | Phiên bản báo cáo |
-|---|---|---|---|---|
-| 0 | 28/11 | Chuẩn bị: đọc quy định, chốt kế hoạch, hỏi giảng viên | TV1 | – |
-| 1 | 29/11–05/12 | Thiết kế khái niệm | TV1 | v1 + v2.1 |
-| 2 | 06/12–12/12 | Thiết kế logic & chuẩn hóa | TV2 | v2.2 |
-| 3 | 13/12–19/12 | Cài đặt & truy vấn | TV3 | v3 |
-| 4 | 20/12–26/12 | Tích hợp ứng dụng & bảo vệ | TV1 | Bản cuối |
-
-> Nếu giảng viên cho hạn cuối sớm hơn 26/12, cả nhóm họp lại để dồn lịch.
-
-## 4. Việc từng tuần
-
-### Tuần 1 – Thiết kế khái niệm (mục 1, 2.1)
-- **Mỗi người (khu của mình):**
-  - Yêu cầu chức năng và phi chức năng theo ISO 29148.
-  - Quy tắc nghiệp vụ, đánh số theo khu: `BR-A01`, `BR-B01`, `BR-C01`, …
-  - Danh sách thực thể, thuộc tính, mối liên kết, ràng buộc lượng (cardinality).
-- **Cả nhóm:** họp thiết kế phần giao nhau và cây phân lớp EER.
-- **Trưởng tuần:** vẽ sơ đồ EER chung, viết mục 1 và 2.1, viết giới thiệu tóm tắt, nộp v1 + v2.1.
+### Tuần 1 – Thiết kế khái niệm (báo cáo mục 1, 2.1)
+- Mỗi người: yêu cầu chức năng, phi chức năng và quy tắc nghiệp vụ cho mảng của mình (đánh số `BR-01`, `BR-02`, …).
+- Điệp: vẽ sơ đồ EER chung, có phân lớp / tổng quát hóa.
+- Hiếu: ghép mục 1 và 2.1, viết giới thiệu tóm tắt, nộp v1 + v2.1.
 
 ### Tuần 2 – Thiết kế logic & chuẩn hóa (mục 2.2, 2.3, 3)
-- **Mỗi người (khu của mình):**
-  - Ánh xạ thực thể sang bảng theo quy tắc Elmasri, xác định khóa chính và khóa ngoại.
-  - Liệt kê phụ thuộc hàm, chứng minh 1NF → 3NF/BCNF.
-  - Từ điển dữ liệu cho các bảng của mình.
-- **Trưởng tuần:** ánh xạ phân lớp EER (chọn phương án 8A/8B/8C/8D của Elmasri, có lý do), Phụ lục Ánh xạ sang Crow's Foot, kiểm tra tên bảng/cột thống nhất, nộp v2.2.
+- Mỗi người: ánh xạ bảng của mảng mình theo quy tắc Elmasri, khóa chính, khóa ngoại, phụ thuộc hàm, chứng minh 3NF/BCNF.
+- Điệp: từ điển dữ liệu chung, Phụ lục Ánh xạ (EER → sơ đồ Crow's Foot).
+- Hiếu: ghép, nộp v2.2.
 
 ### Tuần 3 – Cài đặt & truy vấn (mục 4, 5)
-- **Mỗi người (khu của mình):**
-  - DDL các bảng của mình (kiểu dữ liệu, CHECK, khóa ngoại, index).
-  - Dữ liệu mẫu đủ để truy vấn có kết quả ý nghĩa.
-  - **Ít nhất 4 truy vấn phức tạp** (Join, Subquery, hàm tổng hợp) → cả nhóm có 12.
-  - Bài kiểm tra chứng minh ràng buộc chặn được dữ liệu sai (mục 5.1).
-- **Trigger và view (chia đều):**
-  - Trigger 1 – chặn lấy hóa chất nguy hiểm khi không có chứng chỉ còn hạn: TV1 + TV3.
-  - Trigger 2 – cảnh báo tồn kho hóa chất dưới mức tối thiểu: TV3.
-  - View 1 – tình hình ngân sách theo khoản tài trợ: TV2.
-  - View 2 – lịch sử ra vào phòng thí nghiệm kèm trạng thái chứng chỉ: TV1.
-- **Trưởng tuần:** script chạy toàn bộ theo thứ tự, phân quyền RBAC (GRANT/REVOKE, mục 5.2), bài kiểm tra hiệu năng (mục 4.2), nộp v3.
+- Mỗi người: lệnh tạo bảng của mảng mình, ít nhất 4 truy vấn phức tạp (Join, Subquery, hàm tổng hợp) có dùng bảng của mảng khác → cả nhóm ≥ 12 truy vấn.
+- Trigger và view (giảng viên yêu cầu "2 Trigger/View", nhóm làm 2 + 2 cho chắc):
+  - Trigger chặn lấy hóa chất nguy hiểm khi không có chứng chỉ còn hạn: Bươc viết, Hiếu duyệt.
+  - Trigger cảnh báo tồn kho hóa chất dưới mức tối thiểu: Bươc.
+  - View ngân sách theo khoản tài trợ: Điệp.
+  - View lịch sử ra vào kèm trạng thái chứng chỉ: Hiếu.
+- Bươc: dữ liệu mẫu chung (làm đầu tuần), chạy thử toàn bộ script, bài kiểm tra ràng buộc (mục 5.1).
+- Hiếu: phân quyền GRANT/REVOKE (mục 5.2), bài kiểm tra hiệu năng có/không có index (mục 4.2), ghép, nộp v3.
 
 ### Tuần 4 – Tích hợp & bảo vệ
-- **Mỗi người:** làm các màn hình cho khu của mình (xem, thêm, sửa dữ liệu).
-- **Trưởng tuần:** dựng khung ứng dụng, kết nối CSDL, ghép các màn hình, chạy thử demo.
-- **Cả nhóm:**
-  - Tập bảo vệ: mỗi người giải thích truy vấn của **người khác**, và viết một truy vấn mới tại chỗ do bạn khác ra đề.
-  - Hoàn thiện báo cáo cuối, kiểm tra định dạng so với mẫu.
-  - Đánh giá chéo.
+- Mỗi người: màn hình xem / thêm / sửa dữ liệu cho mảng của mình.
+- Hiếu: khung ứng dụng và kết nối CSDL (dựng sớm, từ tuần 3), ghép, nộp bản cuối.
+- Bươc: chạy thử toàn bộ lần cuối.
+- Cả nhóm: tập bảo vệ (mỗi người giải thích và viết truy vấn trên bảng của người khác), đánh giá chéo.
 
-## 5. Quy tắc nhóm
+## 4. Quy tắc
 
-1. **Mọi phần đều có người duyệt.** Mỗi phần phải được một thành viên khác đọc và duyệt trước khi ghép vào báo cáo.
-2. **Kiểm tra Thứ Năm 21:00.** Mỗi người báo trạng thái việc của mình: xong / đang làm (ước lượng %) / bị kẹt.
-3. **Quy tắc nhận thay.** Nếu đến Thứ Năm một việc dưới khoảng 70%, hoặc người phụ trách không trả lời:
-   - Trưởng tuần giao việc đó cho thành viên đang ít việc nhất.
-   - Ghi lại vào báo cáo tiến độ tuần (ai giao, ai nhận, lý do).
-   - Người phụ trách ban đầu vẫn phải hiểu phần đó, vì ai cũng có thể bị hỏi khi bảo vệ.
-4. **Báo cáo tiến độ.** Trưởng tuần viết `progress/tuan-N.md` mỗi Thứ Bảy: đã xong, chưa xong, việc nhận thay, kế hoạch tuần sau.
-5. **Không sửa file mẫu.** Báo cáo luôn làm trên bản sao trong `report/`, đặt tên theo phiên bản.
-6. **SQL theo chuẩn.** Tên `snake_case` tiếng Anh, từ khóa viết HOA, thụt lề rõ ràng.
+- Phần của ai thì người đó phải giải thích được, vì lúc bảo vệ sẽ bị hỏi riêng từng người.
+- Mỗi người tự đẩy phần của mình lên GitHub (để có lịch sử ai làm gì).
+- Được dùng AI để học: tự làm nháp trước, không nộp thứ mình không tự giải thích được.
 
-## 6. Dùng AI để học, không để thay mình học
+## 5. Báo cáo tiến độ hằng tuần (giảng viên yêu cầu)
 
-Được dùng AI, nhưng phải giúp mình **hiểu** môn học. Lý do thực tế: 15% điểm là bảo vệ SQL tại chỗ, không có AI bên cạnh.
+Hiếu viết `progress/tuan-N.md` sau mỗi hạn nộp: đã xong, chưa xong, ai làm phần nào, ai làm giúp ai, phần nào có dùng AI.
 
-1. **Tự làm trước, hỏi AI sau.** Tự viết bản nháp đầu tiên (thực thể, ánh xạ, truy vấn), dù sai. Sau đó mới nhờ AI soát lỗi, giải thích chỗ sai, gợi ý cách khác.
-2. **Hỏi "tại sao", không chỉ hỏi "đáp án".** Khi AI đưa ra lời giải, hỏi tiếp vì sao làm vậy, và tìm lại quy tắc tương ứng trong sách Elmasri (ER/EER: chương 3–4; SQL: chương 6–7; ánh xạ: chương 9; chuẩn hóa: chương 14–15).
-3. **Không nộp thứ mình không giải thích được.** Mọi dòng trong báo cáo và mọi câu SQL, người phụ trách phải tự giải thích được mà không cần mở AI.
-4. **Tự kiểm chứng.** SQL do AI gợi ý phải chạy thật trên PostgreSQL, với dữ liệu mẫu, trước khi đưa vào báo cáo.
-5. **Ghi lại.** Trong báo cáo tiến độ tuần, ghi ngắn gọn phần nào có dùng AI và dùng để làm gì.
-6. **Buổi kiểm tra hiểu bài (Thứ Bảy).** Mỗi người giải thích một phần **của người khác** trong 3–5 phút. Ai giải thích chưa được thì tuần sau ôn lại phần đó.
+## 6. Việc còn mở
 
-## 7. Việc cần chốt (Tuần 0)
-
-- [ ] Xác nhận lại email và lớp của từng người (TV1 kiểm tra với bản riêng).
-- [ ] Cả nhóm đồng ý cách chia khu và lịch trưởng tuần.
-- [x] Nơi lưu trữ chung: GitHub, repo `int1313-g4-lab-asset-tracking`.
-- [ ] Chọn backend (Python/Flask, Node.js hoặc Java).
-- [ ] Mỗi người tạo tài khoản GitHub (nếu chưa có) và gửi tên tài khoản cho TV1.
-- [ ] TV1: làm công cụ ghép và kiểm tra định dạng báo cáo (`tools/`) cho mẫu đồ án, xong trước khi ghép v1. Cả nhóm đều dùng được.
-- [ ] Gửi câu hỏi cho giảng viên (`01-requirements/quy-dinh-do-an.md`, mục 7).
+- [ ] Gửi câu hỏi cho giảng viên (`01-requirements/quy-dinh-do-an.md`, mục 7), quan trọng nhất là hạn cuối.
+- [ ] Điệp, Bươc gửi tên tài khoản GitHub để vào repo.
+- [ ] Xác nhận lại email và lớp của từng người (Hiếu kiểm tra với bản riêng).
+- [ ] Chọn backend (Python/Flask, Node.js hoặc Java), trước tuần 3.
+- [ ] Hiếu: công cụ ghép báo cáo từ Markdown sang mẫu Word (`tools/`), xong trước khi nộp v1. Dự phòng: điền tay vào bản sao mẫu.

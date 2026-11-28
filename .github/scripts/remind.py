@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Weekly team reminders: open a GitHub issue and post it to the Zalo group.
+"""Saturday deadline reminder: open a GitHub issue and post it to the Zalo group.
 
-  python3 .github/scripts/remind.py checkin --dry-run --date 2026-12-03
-  python3 .github/scripts/remind.py deadline --dry-run --date 2026-12-05
+  python3 .github/scripts/remind.py --dry-run --date 2026-12-05
 
 Env (set by the workflow):
   GITHUB_TOKEN, GITHUB_REPOSITORY   create the issue
@@ -21,83 +20,71 @@ from datetime import date, datetime, timedelta, timezone
 
 VN_TZ = timezone(timedelta(hours=7))
 WEEK1_START = date(2026, 11, 29)  # Sunday; weeks run Sunday to Saturday
+PLAN_DAY = WEEK1_START - timedelta(days=1)  # week 0: the day the plan was agreed
 
 MEMBERS = [
-    ("TV1", "Nguyễn Trung Hiếu", "Khu A – Con người, chứng chỉ, ra vào phòng"),
-    ("TV2", "Nguyễn Anh Điệp", "Khu B – Tài trợ & dự án nghiên cứu"),
-    ("TV3", "Y Bươc ÊBan", "Khu C – Phòng thí nghiệm, thiết bị, hóa chất"),
+    ("Hiếu", "con người, chứng chỉ an toàn, ra vào lab"),
+    ("Điệp", "tài trợ, dự án, thiết bị"),
+    ("Bươc", "phòng lab, hóa chất, tồn kho"),
 ]
 
-# week -> (phase, lead code, report version due on Saturday)
+# week -> (phase, shared tasks due this week)
 WEEKS = {
-    0: ("Chuẩn bị: chốt kế hoạch, hỏi giảng viên", "TV1", None),
-    1: ("Thiết kế khái niệm", "TV1", "v1 + v2.1"),
-    2: ("Thiết kế logic & chuẩn hóa", "TV2", "v2.2"),
-    3: ("Cài đặt & truy vấn", "TV3", "v3"),
-    4: ("Tích hợp ứng dụng & bảo vệ", "TV1", "bản cuối"),
+    1: ("Xác định cần lưu gì, ràng buộc gì, vẽ sơ đồ EER", [
+        "Điệp: sơ đồ EER chung",
+        "Hiếu: ghép và nộp v1 + v2.1",
+    ]),
+    2: ("Chuyển sơ đồ thành bảng, chuẩn hóa", [
+        "Điệp: từ điển dữ liệu, Phụ lục Ánh xạ",
+        "Hiếu: ghép và nộp v2.2",
+    ]),
+    3: ("Viết SQL: dữ liệu mẫu, truy vấn, trigger, view", [
+        "Bươc: dữ liệu mẫu, chạy thử toàn bộ SQL",
+        "Hiếu: ghép và nộp v3",
+    ]),
+    4: ("Làm giao diện, tập bảo vệ, nộp bản cuối", [
+        "Bươc: chạy thử toàn bộ lần cuối",
+        "Hiếu: ghép và nộp bản cuối",
+        "Cả nhóm: đánh giá chéo",
+    ]),
 }
 
 
 def week_of(day):
-    if day < WEEK1_START:
-        return 0 if day == WEEK1_START - timedelta(days=1) else None
     week = (day - WEEK1_START).days // 7 + 1
     return week if week in WEEKS else None
 
 
-def name_of(code):
-    return next(name for c, name, _ in MEMBERS if c == code)
+def build_plan_day(stamp):
+    title = f"[Tuần 0] Chốt phân công {stamp}"
+    body = (
+        "Tuần 1 bắt đầu Chủ nhật 29/11.\n\n"
+        "- [ ] Góp ý và chốt phân công (`progress/ke-hoach-nhom.md`)\n"
+        "- [ ] Điệp, Bươc gửi tên tài khoản GitHub\n"
+        "- [ ] Gửi câu hỏi cho giảng viên (`01-requirements/quy-dinh-do-an.md` mục 7)\n"
+        "- [ ] Đọc qua chương 3–4 sách Elmasri (ER/EER)"
+    )
+    zalo = "📋 [CSDL N4] Tuần 1 bắt đầu từ mai (CN 29/11). Hôm nay chốt phân công và gửi tên GitHub."
+    return title, body, zalo
 
 
-def build(kind, week, day):
-    phase, lead_code, version = WEEKS[week]
-    lead = f"{name_of(lead_code)} ({lead_code})"
-    stamp = day.strftime("%d/%m")
-
-    if kind == "checkin":
-        title = f"[Tuần {week}] Kiểm tra tiến độ Thứ Năm {stamp}"
-        rows = "\n".join(f"- [ ] {c} {n} ({area}): xong / đang làm __% / bị kẹt" for c, n, area in MEMBERS)
-        body = (
-            f"**Giai đoạn:** {phase}\n**Trưởng tuần:** {lead}\n\n"
-            f"Trước **21:00 hôm nay**, mỗi người comment trạng thái việc của mình:\n\n{rows}\n\n"
-            "Việc dưới khoảng 70%, hoặc người phụ trách không trả lời, "
-            "sẽ được trưởng tuần giao cho người ít việc nhất (quy tắc nhận thay, `progress/ke-hoach-nhom.md` mục 5)."
-        )
-        zalo = (
-            f"⏰ [G4] Tuần {week} – {phase}\n"
-            f"Kiểm tra tiến độ lúc 21:00 hôm nay. Trưởng tuần: {lead}.\n"
-            "Mỗi người comment vào issue: xong / đang làm (%) / bị kẹt."
-        )
-    elif week == 0:
-        title = f"[Tuần 0] Chốt kế hoạch nhóm Thứ Bảy {stamp}"
-        body = (
-            f"**Trưởng tuần:** {lead}\n\nTrước khi tuần 1 bắt đầu (Chủ nhật 29/11):\n\n"
-            "- [ ] Cả 3 người đọc `01-requirements/quy-dinh-do-an.md` và `progress/ke-hoach-nhom.md`\n"
-            "- [ ] Đồng ý cách chia khu và lịch trưởng tuần (hoặc đề xuất sửa)\n"
-            "- [ ] Gửi tên tài khoản GitHub cho TV1\n"
-            "- [ ] Chọn backend (Python/Flask, Node.js hoặc Java)\n"
-            "- [ ] Gửi câu hỏi cho giảng viên (`quy-dinh-do-an.md` mục 7)"
-        )
-        zalo = (
-            "📋 [G4] Tuần 1 bắt đầu ngày mai, Chủ nhật 29/11.\n"
-            "Hôm nay mọi người đọc quy định + kế hoạch nhóm trong repo, "
-            "góp ý cách chia việc, gửi tên GitHub và chọn backend."
-        )
-    else:
-        title = f"[Tuần {week}] Báo cáo tiến độ Thứ Bảy {stamp}"
-        due = f"nộp báo cáo **{version}**"
-        body = (
-            f"**Giai đoạn:** {phase}\n**Trưởng tuần:** {lead}\n\n"
-            f"Hạn **23:59 hôm nay**:\n\n"
-            f"- [ ] Trưởng tuần {due}\n"
-            f"- [ ] Trưởng tuần viết `progress/tuan-{week}.md`: đã xong, chưa xong, việc nhận thay, phần nào dùng AI, kế hoạch tuần sau\n"
-            "- [ ] Buổi kiểm tra hiểu bài: mỗi người giải thích một phần **của người khác** trong 3–5 phút"
-        )
-        zalo = (
-            f"📝 [G4] Tuần {week} – {phase}\n"
-            f"Hạn 23:59 hôm nay. Trưởng tuần {lead}: {due.replace('**', '')}, viết progress/tuan-{week}.md.\n"
-            "Nhớ buổi kiểm tra hiểu bài: mỗi người giải thích phần của bạn khác."
-        )
+def build_deadline(week, stamp):
+    phase, shared = WEEKS[week]
+    title = f"[Tuần {week}] Hạn nộp Thứ Bảy {stamp}"
+    own = "\n".join(f"- [ ] {name}: phần mảng {area} đã đẩy lên" for name, area in MEMBERS)
+    tasks = "\n".join(f"- [ ] {t}" for t in shared)
+    body = (
+        f"**Giai đoạn:** {phase}\n\n"
+        "Hạn chót **23h59 hôm nay**. Chủ nhật để bù, ai trễ thì người rảnh làm giúp.\n\n"
+        f"**Phần riêng**\n{own}\n\n"
+        f"**Việc chung**\n{tasks}\n"
+        f"- [ ] Hiếu: báo cáo tiến độ `progress/tuan-{week}.md` (ai làm phần nào, ai làm giúp)\n\n"
+        "Phần của ai thì người đó phải giải thích được, vì lúc bảo vệ sẽ bị hỏi riêng từng người."
+    )
+    zalo = (
+        f"📝 [CSDL N4] Tuần {week}: {phase}\n"
+        "Hạn chót 23h59 hôm nay. Làm xong phần nào đẩy lên phần đó, CN để bù."
+    )
     return title, body, zalo
 
 
@@ -148,18 +135,21 @@ def send_zalo(text):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["checkin", "deadline"])
     parser.add_argument("--date", help="YYYY-MM-DD, default: today in Vietnam")
     parser.add_argument("--dry-run", action="store_true", help="print instead of sending")
     args = parser.parse_args()
 
     day = date.fromisoformat(args.date) if args.date else datetime.now(VN_TZ).date()
+    stamp = day.strftime("%d/%m")
     week = week_of(day)
-    if week is None:
+    if day == PLAN_DAY:
+        title, body, zalo = build_plan_day(stamp)
+    elif week:
+        title, body, zalo = build_deadline(week, stamp)
+    else:
         print(f"{day}: outside the project schedule, nothing to send")
         return
 
-    title, body, zalo = build(args.kind, week, day)
     if args.dry_run:
         print(f"ISSUE: {title}\n{body}\n\nZALO:\n{zalo}\n<issue link>")
         return
