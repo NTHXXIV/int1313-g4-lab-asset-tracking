@@ -35,17 +35,17 @@ Chia theo **hai chiều**:
 
 ## 3. Lịch 4 tuần
 
-Hạn mỗi tuần: **Chủ nhật 23:59**. Kiểm tra giữa chừng: **Thứ Sáu 21:00**.
+Mỗi tuần chạy từ Chủ nhật đến Thứ Bảy. Hạn mỗi tuần: **Thứ Bảy 23:59**. Kiểm tra giữa chừng: **Thứ Năm 21:00**.
 
 | Tuần | Thời gian | Giai đoạn | Trưởng tuần | Phiên bản báo cáo |
 |---|---|---|---|---|
-| 0 | 28–29/11 | Chuẩn bị: đọc quy định, chốt kế hoạch, hỏi giảng viên | TV1 | – |
-| 1 | 30/11–06/12 | Thiết kế khái niệm | TV1 | v1 + v2.1 |
-| 2 | 07/12–13/12 | Thiết kế logic & chuẩn hóa | TV2 | v2.2 |
-| 3 | 14/12–20/12 | Cài đặt & truy vấn | TV3 | v3 |
-| 4 | 21/12–27/12 | Tích hợp ứng dụng & bảo vệ | TV1 | Bản cuối |
+| 0 | 28/11 | Chuẩn bị: đọc quy định, chốt kế hoạch, hỏi giảng viên | TV1 | – |
+| 1 | 29/11–05/12 | Thiết kế khái niệm | TV1 | v1 + v2.1 |
+| 2 | 06/12–12/12 | Thiết kế logic & chuẩn hóa | TV2 | v2.2 |
+| 3 | 13/12–19/12 | Cài đặt & truy vấn | TV3 | v3 |
+| 4 | 20/12–26/12 | Tích hợp ứng dụng & bảo vệ | TV1 | Bản cuối |
 
-> Nếu giảng viên cho hạn cuối sớm hơn 27/12, cả nhóm họp lại để dồn lịch.
+> Nếu giảng viên cho hạn cuối sớm hơn 26/12, cả nhóm họp lại để dồn lịch.
 
 ## 4. Việc từng tuần
 
@@ -88,12 +88,12 @@ Hạn mỗi tuần: **Chủ nhật 23:59**. Kiểm tra giữa chừng: **Thứ S
 ## 5. Quy tắc nhóm
 
 1. **Mọi phần đều có người duyệt.** Mỗi phần phải được một thành viên khác đọc và duyệt trước khi ghép vào báo cáo.
-2. **Kiểm tra Thứ Sáu 21:00.** Mỗi người báo trạng thái việc của mình: xong / đang làm (ước lượng %) / bị kẹt.
-3. **Quy tắc nhận thay.** Nếu đến Thứ Sáu một việc dưới khoảng 70%, hoặc người phụ trách không trả lời:
+2. **Kiểm tra Thứ Năm 21:00.** Mỗi người báo trạng thái việc của mình: xong / đang làm (ước lượng %) / bị kẹt.
+3. **Quy tắc nhận thay.** Nếu đến Thứ Năm một việc dưới khoảng 70%, hoặc người phụ trách không trả lời:
    - Trưởng tuần giao việc đó cho thành viên đang ít việc nhất.
    - Ghi lại vào báo cáo tiến độ tuần (ai giao, ai nhận, lý do).
    - Người phụ trách ban đầu vẫn phải hiểu phần đó, vì ai cũng có thể bị hỏi khi bảo vệ.
-4. **Báo cáo tiến độ.** Trưởng tuần viết `progress/tuan-N.md` mỗi Chủ nhật: đã xong, chưa xong, việc nhận thay, kế hoạch tuần sau.
+4. **Báo cáo tiến độ.** Trưởng tuần viết `progress/tuan-N.md` mỗi Thứ Bảy: đã xong, chưa xong, việc nhận thay, kế hoạch tuần sau.
 5. **Không sửa file mẫu.** Báo cáo luôn làm trên bản sao trong `report/`, đặt tên theo phiên bản.
 6. **SQL theo chuẩn.** Tên `snake_case` tiếng Anh, từ khóa viết HOA, thụt lề rõ ràng.
 
@@ -106,7 +106,7 @@ Hạn mỗi tuần: **Chủ nhật 23:59**. Kiểm tra giữa chừng: **Thứ S
 3. **Không nộp thứ mình không giải thích được.** Mọi dòng trong báo cáo và mọi câu SQL, người phụ trách phải tự giải thích được mà không cần mở AI.
 4. **Tự kiểm chứng.** SQL do AI gợi ý phải chạy thật trên PostgreSQL, với dữ liệu mẫu, trước khi đưa vào báo cáo.
 5. **Ghi lại.** Trong báo cáo tiến độ tuần, ghi ngắn gọn phần nào có dùng AI và dùng để làm gì.
-6. **Buổi kiểm tra hiểu bài (Chủ nhật).** Mỗi người giải thích một phần **của người khác** trong 3–5 phút. Ai giải thích chưa được thì tuần sau ôn lại phần đó.
+6. **Buổi kiểm tra hiểu bài (Thứ Bảy).** Mỗi người giải thích một phần **của người khác** trong 3–5 phút. Ai giải thích chưa được thì tuần sau ôn lại phần đó.
 
 ## 7. Việc cần chốt (Tuần 0)
 

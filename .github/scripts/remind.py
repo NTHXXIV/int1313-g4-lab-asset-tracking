@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Weekly team reminders: open a GitHub issue and post it to the Zalo group.
 
-  python3 .github/scripts/remind.py friday --dry-run --date 2026-12-04
-  python3 .github/scripts/remind.py sunday --dry-run --date 2026-12-06
+  python3 .github/scripts/remind.py checkin --dry-run --date 2026-12-03
+  python3 .github/scripts/remind.py deadline --dry-run --date 2026-12-05
 
 Env (set by the workflow):
   GITHUB_TOKEN, GITHUB_REPOSITORY   create the issue
@@ -20,7 +20,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 VN_TZ = timezone(timedelta(hours=7))
-WEEK1_START = date(2026, 11, 30)  # Monday of week 1
+WEEK1_START = date(2026, 11, 29)  # Sunday; weeks run Sunday to Saturday
 
 MEMBERS = [
     ("TV1", "Nguyễn Trung Hiếu", "Khu A – Con người, chứng chỉ, ra vào phòng"),
@@ -28,7 +28,7 @@ MEMBERS = [
     ("TV3", "Y Bươc ÊBan", "Khu C – Phòng thí nghiệm, thiết bị, hóa chất"),
 ]
 
-# week -> (phase, lead code, report version due on Sunday)
+# week -> (phase, lead code, report version due on Saturday)
 WEEKS = {
     0: ("Chuẩn bị: chốt kế hoạch, hỏi giảng viên", "TV1", None),
     1: ("Thiết kế khái niệm", "TV1", "v1 + v2.1"),
@@ -40,7 +40,7 @@ WEEKS = {
 
 def week_of(day):
     if day < WEEK1_START:
-        return 0 if day >= WEEK1_START - timedelta(days=2) else None
+        return 0 if day == WEEK1_START - timedelta(days=1) else None
     week = (day - WEEK1_START).days // 7 + 1
     return week if week in WEEKS else None
 
@@ -54,8 +54,8 @@ def build(kind, week, day):
     lead = f"{name_of(lead_code)} ({lead_code})"
     stamp = day.strftime("%d/%m")
 
-    if kind == "friday":
-        title = f"[Tuần {week}] Kiểm tra tiến độ Thứ Sáu {stamp}"
+    if kind == "checkin":
+        title = f"[Tuần {week}] Kiểm tra tiến độ Thứ Năm {stamp}"
         rows = "\n".join(f"- [ ] {c} {n} ({area}): xong / đang làm __% / bị kẹt" for c, n, area in MEMBERS)
         body = (
             f"**Giai đoạn:** {phase}\n**Trưởng tuần:** {lead}\n\n"
@@ -69,9 +69,9 @@ def build(kind, week, day):
             "Mỗi người comment vào issue: xong / đang làm (%) / bị kẹt."
         )
     elif week == 0:
-        title = f"[Tuần 0] Chốt kế hoạch nhóm Chủ nhật {stamp}"
+        title = f"[Tuần 0] Chốt kế hoạch nhóm Thứ Bảy {stamp}"
         body = (
-            f"**Trưởng tuần:** {lead}\n\nTrước khi tuần 1 bắt đầu (Thứ Hai 30/11):\n\n"
+            f"**Trưởng tuần:** {lead}\n\nTrước khi tuần 1 bắt đầu (Chủ nhật 29/11):\n\n"
             "- [ ] Cả 3 người đọc `01-requirements/quy-dinh-do-an.md` và `progress/ke-hoach-nhom.md`\n"
             "- [ ] Đồng ý cách chia khu và lịch trưởng tuần (hoặc đề xuất sửa)\n"
             "- [ ] Gửi tên tài khoản GitHub cho TV1\n"
@@ -79,12 +79,12 @@ def build(kind, week, day):
             "- [ ] Gửi câu hỏi cho giảng viên (`quy-dinh-do-an.md` mục 7)"
         )
         zalo = (
-            "📋 [G4] Tuần 1 bắt đầu Thứ Hai 30/11.\n"
+            "📋 [G4] Tuần 1 bắt đầu ngày mai, Chủ nhật 29/11.\n"
             "Hôm nay mọi người đọc quy định + kế hoạch nhóm trong repo, "
             "góp ý cách chia việc, gửi tên GitHub và chọn backend."
         )
     else:
-        title = f"[Tuần {week}] Báo cáo tiến độ Chủ nhật {stamp}"
+        title = f"[Tuần {week}] Báo cáo tiến độ Thứ Bảy {stamp}"
         due = f"nộp báo cáo **{version}**"
         body = (
             f"**Giai đoạn:** {phase}\n**Trưởng tuần:** {lead}\n\n"
@@ -148,7 +148,7 @@ def send_zalo(text):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["friday", "sunday"])
+    parser.add_argument("kind", choices=["checkin", "deadline"])
     parser.add_argument("--date", help="YYYY-MM-DD, default: today in Vietnam")
     parser.add_argument("--dry-run", action="store_true", help="print instead of sending")
     args = parser.parse_args()

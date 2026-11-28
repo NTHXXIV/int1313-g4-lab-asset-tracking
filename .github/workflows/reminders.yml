@@ -4,14 +4,14 @@ on:
   schedule:
     # Cron is UTC. Vietnam = UTC+7, so 13:07 UTC = 20:07 VN.
     # Minute 7 avoids the top-of-hour queue, where GitHub often delays scheduled runs.
-    - cron: "7 13 * * 5"   # Friday 20:07 VN: status check at 21:00
-    - cron: "7 13 * * 0"   # Sunday 20:07 VN: weekly report due at 23:59
+    - cron: "7 13 * * 4"   # Thursday 20:07 VN: status check at 21:00
+    - cron: "7 13 * * 6"   # Saturday 20:07 VN: weekly report due at 23:59
   workflow_dispatch:
     inputs:
       kind:
         description: Which reminder to send
         type: choice
-        options: [friday, sunday]
+        options: [checkin, deadline]
       date:
         description: "Pretend date YYYY-MM-DD (empty = today)"
         required: false
@@ -39,9 +39,9 @@ jobs:
         run: |
           if [ -n "$INPUT_KIND" ]; then
             kind="$INPUT_KIND"
-          elif [ "$SCHEDULE" = "7 13 * * 5" ]; then
-            kind=friday
+          elif [ "$SCHEDULE" = "7 13 * * 4" ]; then
+            kind=checkin
           else
-            kind=sunday
+            kind=deadline
           fi
           python3 .github/scripts/remind.py "$kind" ${INPUT_DATE:+--date "$INPUT_DATE"}

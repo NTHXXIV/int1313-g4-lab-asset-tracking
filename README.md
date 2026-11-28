@@ -30,7 +30,7 @@ Thành viên: Nguyễn Trung Hiếu, Nguyễn Anh Điệp, Y Bươc ÊBan.
 
 ## Reminders (GitHub Actions + Zalo)
 
-`.github/workflows/reminders.yml` runs `.github/scripts/remind.py` every Friday and Sunday at 20:07 Vietnam time. It opens a GitHub issue (Friday status check, Sunday weekly report) and posts it to the team's Zalo group. Run it by hand from the Actions tab ("Run workflow"). Test locally with `python3 .github/scripts/remind.py friday --dry-run --date 2026-12-04`.
+`.github/workflows/reminders.yml` runs `.github/scripts/remind.py` every Thursday and Saturday at 20:07 Vietnam time. It opens a GitHub issue (Thursday status check, Saturday weekly deadline) and posts it to the team's Zalo group. Run it by hand from the Actions tab ("Run workflow"). Test locally with `python3 .github/scripts/remind.py checkin --dry-run --date 2026-12-03`.
 
 Zalo setup (once, by TV1):
 
