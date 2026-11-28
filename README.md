@@ -27,3 +27,16 @@ Thành viên: Nguyễn Trung Hiếu, Nguyễn Anh Điệp, Y Bươc ÊBan.
 - Mã nguồn, tên bảng/cột, chú thích code: tiếng Anh. Báo cáo và ghi chú: tiếng Việt.
 - SQL: tên `snake_case`, từ khóa viết HOA.
 - Không commit mật khẩu CSDL. Dùng file `.env` (đã bị `.gitignore` bỏ qua).
+
+## Reminders (GitHub Actions + Zalo)
+
+`.github/workflows/reminders.yml` runs `.github/scripts/remind.py` every Friday and Sunday at 20:07 Vietnam time. It opens a GitHub issue (Friday status check, Sunday weekly report) and posts it to the team's Zalo group. Run it by hand from the Actions tab ("Run workflow"). Test locally with `python3 .github/scripts/remind.py friday --dry-run --date 2026-12-04`.
+
+Zalo setup (once, by TV1):
+
+1. In Zalo, open the **Zalo Bot Manager** OA → *Create bot* (the name must start with `Bot`). The bot token arrives as a Zalo message.
+2. Add the bot to the group: open the **Zalo Bot Creator** mini app → the bot → share its link into the group. The group owner taps the link and confirms "Add bot to group".
+3. In the group, mention the bot once (`@BotName hi`). Then read the group's `chat.id` from `https://bot-api.zaloplatforms.com/bot<TOKEN>/getUpdates`.
+4. Save both values as repository secrets: `gh secret set ZALO_BOT_TOKEN` and `gh secret set ZALO_CHAT_ID`.
+
+Without these secrets, the workflow still opens the issues and skips Zalo. The schedule in `remind.py` mirrors `progress/ke-hoach-nhom.md`: update both together.
