@@ -37,7 +37,7 @@ Lịch gốc là 12 tuần. Nhóm bắt đầu trễ nên rút còn **1 giai đo
 - Bảo vệ SQL cá nhân (15%): mỗi người phải viết hoặc giải thích một truy vấn phức tạp / thao tác sửa dữ liệu **ngay tại chỗ**.
 - Đánh giá chéo (15%): đánh giá phần đóng góp của từng người. Bản tiếng Anh ghi rõ hơn: đánh giá "phần của cá nhân trong điểm nhóm", tức có thể ảnh hưởng cả phần điểm nhóm của người đó.
 
-> ⚠️ Hai cách tính điểm không khớp nhau (bảng giai đoạn 20/20/30/30 và phần đánh giá 70/30). Cần hỏi giảng viên (mục 7).
+> ⚠️ Hai cách tính điểm không khớp nhau (bảng giai đoạn 20/20/30/30 và phần đánh giá 70/30).
 
 ## 4. Tiêu chuẩn tài liệu ngành
 
@@ -88,7 +88,7 @@ File mẫu: `00-course-docs/INT1313_TX_mẫu Báo cáo Đồ án Môn học.docx
 
 **Lưu ý**
 - Mẫu không có bảng và hình, nhưng báo cáo bắt buộc cần (từ điển dữ liệu, sơ đồ EER). Chỉ thêm bảng đơn giản và hình căn giữa, không thêm style mới.
-- Mẫu **không có** mục cho phần giao diện/backend (giai đoạn 4) và Phụ lục Ánh xạ → hỏi giảng viên (mục 7).
+- Mẫu **không có** mục cho phần giao diện/backend (giai đoạn 4) và Phụ lục Ánh xạ.
 
 ## 6. Quyết định của nhóm
 
@@ -99,15 +99,3 @@ File mẫu: `00-course-docs/INT1313_TX_mẫu Báo cáo Đồ án Môn học.docx
 | Trigger/View | Làm **2 trigger và 2 view** (phòng khi "2 Trigger/Views" nghĩa là mỗi loại 2) |
 | Backend | Chưa chốt (Python/Flask, Node.js hoặc Java) |
 | Ký hiệu sơ đồ | EER (Elmasri) cho mô hình khái niệm + Phụ lục Ánh xạ sang Crow's Foot |
-
-## 7. Câu hỏi cần hỏi giảng viên
-
-1. Hạn nộp cuối và ngày thuyết trình/bảo vệ là ngày nào?
-2. Dùng cách tính điểm nào: 20/20/30/30 hay 70% nhóm + 30% cá nhân?
-3. Phụ lục Ánh xạ (EER → sơ đồ vật lý) đặt ở đâu, khi mẫu không có mục phụ lục?
-4. Phần giao diện/backend có cần viết vào báo cáo không? Nếu có thì ở mục nào?
-5. "2 Trigger/Views" là tổng cộng 2, hay mỗi loại 2?
-6. Báo cáo tiến độ hằng tuần nộp ở đâu, theo mẫu nào?
-7. Nhóm bắt đầu trễ: có được nộp gộp nhiều phiên bản (ví dụ v1 và v2.1) cùng lúc không?
-8. Có được dùng PostgreSQL không, hay bắt buộc một hệ quản trị cụ thể?
-9. Có được dùng công cụ AI không? Nếu được, có cần ghi rõ phần nào dùng AI trong báo cáo không?

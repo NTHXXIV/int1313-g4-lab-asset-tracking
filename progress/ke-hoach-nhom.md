@@ -14,8 +14,6 @@ Mỗi người lo một mảng từ đầu đến cuối, thêm một việc chu
 | Nguyễn Anh Điệp | Tài trợ, dự án, thiết bị | Vẽ sơ đồ, làm từ điển dữ liệu |
 | Y Bươc ÊBan | Phòng lab, hóa chất, tồn kho | Dữ liệu mẫu, chạy thử toàn bộ SQL |
 
-MSSV và email không lưu trong repo; Hiếu giữ bản riêng để điền bìa báo cáo.
-
 **Bảng dự kiến của từng mảng** (chốt lại sau tuần 1)
 - Con người: người (sinh viên, giảng viên, nhân viên), khoa, chứng chỉ, khóa huấn luyện, nhật ký ra vào.
 - Tài trợ: nguồn tài trợ, khoản tài trợ, dự án, thành viên dự án, chi tiêu, thiết bị, mượn trả, bảo trì.
