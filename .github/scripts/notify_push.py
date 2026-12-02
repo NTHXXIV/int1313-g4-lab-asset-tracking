@@ -18,7 +18,11 @@ from remind import send_zalo  # noqa: E402  (same gate: ZALO_ENABLED)
 
 WORK_DIRS = ("01-requirements/", "02-design/", "03-sql/", "04-app/")
 # git author name or GitHub username -> name the team uses
-DISPLAY_NAMES = {"NTH": "Hiếu", "NTHXXIV": "Hiếu"}
+DISPLAY_NAMES = {
+    "NTH": "Hiếu", "NTHXXIV": "Hiếu",
+    "9bany": "Bươc",
+    "dwork1095-pixel": "Điệp",
+}
 MAX_FILES = 6
 
 
