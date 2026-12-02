@@ -25,6 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 VN_TZ = timezone(timedelta(hours=7))
 WEEK1_START = date(2026, 11, 29)  # Sunday; weeks run Sunday to Saturday
 PLAN_DAY = WEEK1_START - timedelta(days=1)  # week 0: the day the plan was agreed
+SATURDAY, SUNDAY = 5, 6  # date.weekday()
 
 MEMBERS = [
     ("Hiếu", "con người, chứng chỉ an toàn, ra vào lab"),
@@ -92,6 +93,23 @@ TASKS = {
 }
 EVERYONE = {4: "Cả nhóm: tập bảo vệ, đánh giá chéo"}
 
+# week -> (reviewer, author): cross-reviews that get a checkbox in the deadline issue.
+# Keep in sync with the "Đọc và góp ý" lines in TASKS.
+REVIEWS = {1: [("Hiếu", "Điệp"), ("Điệp", "Bươc"), ("Bươc", "Hiếu")]}
+
+
+def scheduled_day(day, weekday):
+    """The date a run is meant for, or None when `day` doesn't fit `weekday`.
+
+    GitHub can start a scheduled run hours late (the Saturday 20:07 run once started
+    after midnight Vietnam time), so the day after `weekday` still counts as `weekday`.
+    """
+    if day.weekday() == weekday:
+        return day
+    if day.weekday() == (weekday + 1) % 7:
+        return day - timedelta(days=1)
+    return None
+
 
 def week_of(day):
     week = (day - WEEK1_START).days // 7 + 1
@@ -112,11 +130,13 @@ def build_plan_day(stamp):
 def build_deadline(week, stamp):
     phase, shared = WEEKS[week]
     title = f"[Tuần {week}] Hạn nộp Thứ Bảy {stamp}"
-    own = "\n".join(f"- [ ] {name}: phần mảng {area} đã đẩy lên" for name, area in MEMBERS)
+    own = [f"- [ ] {name}: phần mảng {area} đã đẩy lên" for name, area in MEMBERS]
+    own += [f"- [ ] {who}: góp ý file mảng của {author}" for who, author in REVIEWS.get(week, [])]
+    own = "\n".join(own)
     tasks = "\n".join(f"- [ ] {t}" for t in shared)
     body = (
         f"**Giai đoạn:** {phase}\n\n"
-        "Hạn chót **23h59 hôm nay**. Chủ nhật để bù, ai trễ thì người rảnh làm giúp.\n\n"
+        f"Hạn chót **23h59 Thứ Bảy {stamp}**. Chủ nhật để bù, ai trễ thì người rảnh làm giúp.\n\n"
         f"**Phần riêng**\n{own}\n\n"
         f"**Việc chung**\n{tasks}\n"
         f"- [ ] Hiếu: báo cáo tiến độ `progress/tuan-{week}.md` (ai làm phần nào, ai làm giúp)\n\n"
@@ -125,7 +145,7 @@ def build_deadline(week, stamp):
     )
     zalo = (
         f"📝 [CSDL N4] Tuần {week}: {phase}\n"
-        "Hạn chót 23h59 hôm nay. Làm xong phần nào đẩy lên phần đó, CN để bù."
+        f"Hạn chót 23h59 Thứ Bảy {stamp}. Làm xong phần nào đẩy lên phần đó, CN để bù."
     )
     return title, body, zalo
 
@@ -201,7 +221,13 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="print instead of sending")
     args = parser.parse_args()
 
-    day = date.fromisoformat(args.date) if args.date else datetime.now(VN_TZ).date()
+    today = date.fromisoformat(args.date) if args.date else datetime.now(VN_TZ).date()
+    weekday = SUNDAY if args.kind == "start" else SATURDAY
+    day = scheduled_day(today, weekday)
+    if not day:
+        name = "Sunday" if weekday == SUNDAY else "Saturday"
+        sys.exit(f"{today}: '{args.kind}' runs on {name} (or the day after, for a late run); "
+                 "pass --date to choose the week")
     stamp = day.strftime("%d/%m")
     week = week_of(day)
     if args.kind == "start":
