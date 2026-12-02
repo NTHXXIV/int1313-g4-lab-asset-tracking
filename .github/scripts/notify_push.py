@@ -9,6 +9,7 @@ GITHUB_EVENT_PATH. Only files under WORK_DIRS are reported.
 import argparse
 import json
 import os
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -20,18 +21,34 @@ DISPLAY_NAMES = {"NTH": "Hiếu", "NTHXXIV": "Hiếu"}
 MAX_FILES = 6
 
 
+def git(*args):
+    return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
+
+
+def pushed_commits(event):
+    """SHAs of the pushed commits, oldest first, read from git (needs fetch-depth: 0)."""
+    before, after = event.get("before", ""), event["after"]
+    if not before.strip("0"):  # new branch: no "before" commit
+        return [after]
+    return git("rev-list", "--reverse", f"{before}..{after}").split()
+
+
 def changes_by_author(event):
-    """Return {display name: [paths]} for work files, in push order."""
+    """Return {display name: [paths]} for work files, in push order.
+
+    File lists come from git, not from the payload: the per-commit added/modified/removed
+    lists in the push payload came back empty on Actions, so nothing was ever sent.
+    """
+    usernames = {c.get("id"): c.get("author", {}).get("username") for c in event.get("commits", [])}
     result = {}
-    for commit in event.get("commits", []):
-        author = commit.get("author", {})
-        name = DISPLAY_NAMES.get(author.get("username")) or DISPLAY_NAMES.get(author.get("name")) or author.get("name", "?")
-        for key in ("added", "modified", "removed"):
-            for path in commit.get(key, []):
-                if path.startswith(WORK_DIRS):
-                    files = result.setdefault(name, [])
-                    if path not in files:
-                        files.append(path)
+    for sha in pushed_commits(event):
+        author = git("show", "-s", "--format=%an", sha).strip()
+        name = DISPLAY_NAMES.get(usernames.get(sha)) or DISPLAY_NAMES.get(author) or author
+        for path in git("show", "--name-only", "--format=", sha).splitlines():
+            if path.startswith(WORK_DIRS):
+                files = result.setdefault(name, [])
+                if path not in files:
+                    files.append(path)
     return result
 
 
