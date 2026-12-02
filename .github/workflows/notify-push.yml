@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
     paths: ["01-requirements/**", "02-design/**", "03-sql/**", "04-app/**"]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit SHA to announce again (e.g. when a push was missed)"
+        required: true
 
 permissions:
   contents: read
@@ -22,4 +27,5 @@ jobs:
           ZALO_BOT_TOKEN: ${{ secrets.ZALO_BOT_TOKEN }}
           ZALO_CHAT_ID: ${{ secrets.ZALO_CHAT_ID }}
           ZALO_ENABLED: ${{ vars.ZALO_ENABLED }}   # repo variable; anything but "true" keeps Zalo off
-        run: python3 .github/scripts/notify_push.py
+          INPUT_COMMIT: ${{ inputs.commit }}
+        run: python3 .github/scripts/notify_push.py ${INPUT_COMMIT:+--commit "$INPUT_COMMIT"}

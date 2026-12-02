@@ -5,6 +5,7 @@ Runs from .github/workflows/notify-push.yml on push. Reads the push payload from
 GITHUB_EVENT_PATH. Only files under WORK_DIRS are reported.
 
   GITHUB_EVENT_PATH=sample.json python3 .github/scripts/notify_push.py --dry-run
+  python3 .github/scripts/notify_push.py --commit 262b781 --dry-run   # resend one commit
 """
 import argparse
 import json
@@ -61,10 +62,14 @@ def build_message(name, paths, repo):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="print instead of sending")
+    parser.add_argument("--commit", help="announce this one commit instead of the push (manual run)")
     args = parser.parse_args()
 
-    with open(os.environ["GITHUB_EVENT_PATH"]) as f:
-        event = json.load(f)
+    if args.commit:
+        event = {"after": args.commit}
+    else:
+        with open(os.environ["GITHUB_EVENT_PATH"]) as f:
+            event = json.load(f)
     repo = os.environ.get("GITHUB_REPOSITORY", "NTHXXIV/int1313-g4-lab-asset-tracking")
 
     changes = changes_by_author(event)
