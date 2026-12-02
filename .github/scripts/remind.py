@@ -3,9 +3,11 @@
 
   deadline (Saturday): open a GitHub issue with the week's checklist and post it to Zalo
   start    (Sunday):   post one message per member with their tasks for the week
+  check    (Wednesday): name members whose mid-week files are not on main yet
 
   python3 .github/scripts/remind.py deadline --dry-run --date 2026-12-05
   python3 .github/scripts/remind.py start --dry-run --date 2026-11-29
+  python3 .github/scripts/remind.py check --dry-run --date 2026-12-02
 
 Env (set by the workflow):
   GITHUB_TOKEN, GITHUB_REPOSITORY   create the issue
@@ -25,7 +27,8 @@ from datetime import date, datetime, timedelta, timezone
 VN_TZ = timezone(timedelta(hours=7))
 WEEK1_START = date(2026, 11, 29)  # Sunday; weeks run Sunday to Saturday
 PLAN_DAY = WEEK1_START - timedelta(days=1)  # week 0: the day the plan was agreed
-SATURDAY, SUNDAY = 5, 6  # date.weekday()
+WEDNESDAY, SATURDAY, SUNDAY = 2, 5, 6  # date.weekday()
+KIND_DAYS = {"start": SUNDAY, "check": WEDNESDAY, "deadline": SATURDAY}
 
 MEMBERS = [
     ("Hiếu", "con người, chứng chỉ an toàn, ra vào lab"),
@@ -97,6 +100,15 @@ EVERYONE = {4: "Cả nhóm: tập bảo vệ, đánh giá chéo"}
 # Keep in sync with the "Đọc và góp ý" lines in TASKS.
 REVIEWS = {1: [("Hiếu", "Điệp"), ("Điệp", "Bươc"), ("Bươc", "Hiếu")]}
 
+# week -> (member -> file due on main by Wednesday evening, who waits for them).
+# Copy the paths from progress/tuan-N-nhiem-vu.md when each week's sheet is written.
+MIDWEEK = {
+    1: ({"Hiếu": "01-requirements/mang-a-con-nguoi.md",
+         "Điệp": "01-requirements/mang-b-tai-tro.md",
+         "Bươc": "01-requirements/mang-c-phong-lab.md"},
+        "Điệp cần đủ 3 file mới vẽ được sơ đồ EER chung."),
+}
+
 
 def scheduled_day(day, weekday):
     """The date a run is meant for, or None when `day` doesn't fit `weekday`.
@@ -148,6 +160,19 @@ def build_deadline(week, stamp):
         f"Hạn chót 23h59 Thứ Bảy {stamp}. Làm xong phần nào đẩy lên phần đó, CN để bù."
     )
     return title, body, zalo
+
+
+def build_midweek(week, day):
+    """Zalo text naming members whose mid-week file is missing, or None when all are in."""
+    files, why = MIDWEEK[week]
+    missing = [f"• {name}: {path}" for name, path in files.items() if not os.path.exists(path)]
+    if not missing:
+        return None
+    deadline = (day + timedelta(days=3)).strftime("%d/%m")
+    return (
+        f"⏰ [CSDL N4] Giữa tuần {week}: còn thiếu\n" + "\n".join(missing) + "\n"
+        f"Nên đẩy lên trong tối nay. {why} Hạn chót 23h59 T7 {deadline}."
+    )
 
 
 def build_week_start(week, day):
@@ -221,16 +246,16 @@ def send_zalo(text):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind", choices=["deadline", "start"])
+    parser.add_argument("kind", choices=list(KIND_DAYS))
     parser.add_argument("--date", help="YYYY-MM-DD, default: today in Vietnam")
     parser.add_argument("--dry-run", action="store_true", help="print instead of sending")
     args = parser.parse_args()
 
     today = date.fromisoformat(args.date) if args.date else datetime.now(VN_TZ).date()
-    weekday = SUNDAY if args.kind == "start" else SATURDAY
+    weekday = KIND_DAYS[args.kind]
     day = scheduled_day(today, weekday)
     if not day:
-        name = "Sunday" if weekday == SUNDAY else "Saturday"
+        name = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][weekday]
         sys.exit(f"{today}: '{args.kind}' runs on {name} (or the day after, for a late run); "
                  "pass --date to choose the week")
     stamp = day.strftime("%d/%m")
@@ -244,6 +269,16 @@ def main():
                 print(f"ZALO:\n{text}\n")
             else:
                 send_zalo(text)
+        return
+
+    if args.kind == "check":
+        text = build_midweek(week, day) if week in MIDWEEK else None
+        if not text:
+            print(f"{day}: no mid-week files missing (or none set for this week), nothing to send")
+        elif args.dry_run:
+            print(f"ZALO:\n{text}")
+        else:
+            send_zalo(text)
         return
 
     if day == PLAN_DAY:
