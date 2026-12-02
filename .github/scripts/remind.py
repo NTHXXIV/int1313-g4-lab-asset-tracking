@@ -181,7 +181,12 @@ def post_json(url, payload, headers=None):
 
 
 def create_issue(title, body):
-    """Return (url, created). Reuses an issue with the same title, so a rerun sends no duplicate."""
+    """Return (url, state): state is "created", "open" or "closed".
+
+    Reuses an issue with the same title, so a rerun opens no duplicate issue. An issue
+    can exist before the scheduled run (opened early by hand); its body is left as is,
+    because members may already have ticked boxes in it.
+    """
     repo, token = os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]
     api = f"https://api.github.com/repos/{repo}/issues"
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
@@ -190,10 +195,10 @@ def create_issue(title, body):
     with urllib.request.urlopen(req, timeout=30) as resp:
         for issue in json.load(resp):
             if issue["title"] == title:
-                return issue["html_url"], False
+                return issue["html_url"], issue["state"]
 
     issue = post_json(api, {"title": title, "body": body}, headers)
-    return issue["html_url"], True
+    return issue["html_url"], "created"
 
 
 def send_zalo(text):
@@ -253,11 +258,12 @@ def main():
         print(f"ISSUE: {title}\n{body}\n\nZALO:\n{zalo}\n<issue link>")
         return
 
-    url, created = create_issue(title, body)
-    if not created:
-        print(f"Issue already exists, nothing sent: {url}")
+    url, state = create_issue(title, body)
+    if state == "closed":
+        print(f"Issue already closed, nothing sent: {url}")
         return
-    print(f"Issue: {url}")
+    # An open issue still gets the Zalo reminder; a manual rerun may send it twice.
+    print(f"Issue ({state}): {url}")
     send_zalo(f"{zalo}\n{url}")
 
 
