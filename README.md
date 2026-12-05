@@ -8,7 +8,7 @@ Thành viên: Nguyễn Trung Hiếu, Nguyễn Anh Điệp, Y Bươc ÊBan.
 ## Đọc trước
 
 1. `01-requirements/quy-dinh-do-an.md` – quy định, chấm điểm, tiêu chuẩn, định dạng báo cáo.
-2. `progress/ke-hoach-nhom.md` – phân công, kế hoạch 4 tuần, quy tắc nhóm.
+2. `progress/ke-hoach-nhom.md` – phân công, kế hoạch 5 tuần, quy tắc nhóm.
 3. `progress/tuan-N-nhiem-vu.md` – nhiệm vụ của tuần.
 
 ## Thư mục

@@ -1,29 +1,16 @@
 # Tuần 1 (29/11 – 05/12): Nhiệm vụ
 
-Giai đoạn: **Thiết kế khái niệm** – xác định cần lưu gì, ràng buộc gì, rồi vẽ sơ đồ EER.
-Sản phẩm nộp: báo cáo **v1 + v2.1** (mục 1.1, 1.2, 2.1 và giới thiệu tóm tắt). Hạn chót 23h59 Thứ Bảy 05/12.
+Giai đoạn: **Thiết kế khái niệm**, phần 1 – xác định cần lưu gì, ràng buộc gì. Hạn chót 23h59 Thứ Bảy 05/12.
+
+> **Đã dời (05/12):** tuần 1 chỉ còn viết file mảng. Góp ý chéo, sơ đồ EER và nộp v1 + v2.1 chuyển sang [tuần 2](tuan-2-nhiem-vu.md), cài PostgreSQL sang tuần 3. Các tuần sau lùi 1 tuần (xem `ke-hoach-nhom.md`).
 
 ## Ai cũng làm
 
 1. **Đọc chương 3–4 sách Elmasri** (mô hình ER và EER). Đọc trước khi viết, không cần thuộc.
 2. **Viết file mảng của mình** theo mẫu ở cuối trang:
-   - Hiếu: `01-requirements/mang-a-con-nguoi.md`
-   - Điệp: `01-requirements/mang-b-tai-tro.md`
-   - Bươc: `01-requirements/mang-c-phong-lab.md`
-3. **Đọc lại file của một bạn khác** và ghi góp ý ngay dưới file đó (mục "Góp ý"):
-   - Hiếu đọc của Điệp, Điệp đọc của Bươc, Bươc đọc của Hiếu.
-
-> Nên đẩy file mảng lên **trước tối Thứ Tư 02/12**, vì Điệp cần đủ 3 file mới vẽ được sơ đồ chung.
-
-## Việc chung
-
-| Người | Việc | Để ở đâu |
-|---|---|---|
-| Điệp | Vẽ sơ đồ EER chung từ 3 file mảng, bằng draw.io, ký hiệu Elmasri (chữ nhật = thực thể, hình thoi = mối liên kết, vòng tròn `d`/`o` = phân lớp tách biệt / chồng lấn) | `02-design/eer.drawio` và ảnh `02-design/eer.png` |
-| Bươc | Cài PostgreSQL trên máy mình, viết hướng dẫn cài ngắn cho cả nhóm (dùng từ tuần 2–3) | `03-sql/HUONG-DAN-CAI-DAT.md` |
-| Hiếu | Ghép vào báo cáo mẫu (mục 1.1, 1.2, 2.1, tóm tắt 200 từ), nộp v1 + v2.1, viết `progress/tuan-1.md` | `report/`, `progress/` |
-
-Yêu cầu của giảng viên: sơ đồ phải có **phân lớp / tổng quát hóa**.
+   - Hiếu: `01-requirements/mang-a-con-nguoi.md` (con người, chứng chỉ an toàn, ra vào lab)
+   - Điệp: `01-requirements/mang-b-tai-tro.md` (tài trợ, dự án, thiết bị)
+   - Bươc: `01-requirements/mang-c-phong-lab.md` (phòng lab, hóa chất, tồn kho)
 
 ---
 

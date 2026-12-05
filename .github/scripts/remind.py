@@ -35,22 +35,26 @@ MEMBERS = [
     ("Điệp", "tài trợ, dự án, thiết bị"),
     ("Bươc", "phòng lab, hóa chất, tồn kho"),
 ]
+AREA = dict(MEMBERS)  # full scope of each member's area, used in TASKS
 
 # week -> (phase, shared tasks due this week)
+# Week 1 only covered the area files; the plan moved everything else one week later (05/12).
 WEEKS = {
-    1: ("Xác định cần lưu gì, ràng buộc gì, vẽ sơ đồ EER", [
+    1: ("Viết file mảng: cần lưu gì, ràng buộc gì", []),
+    2: ("Góp ý chéo, sửa file mảng, vẽ sơ đồ EER", [
         "Điệp: sơ đồ EER chung",
         "Hiếu: ghép và nộp v1 + v2.1",
     ]),
-    2: ("Chuyển sơ đồ thành bảng, chuẩn hóa", [
+    3: ("Chuyển sơ đồ thành bảng, chuẩn hóa", [
         "Điệp: từ điển dữ liệu, Phụ lục Ánh xạ",
+        "Bươc: hướng dẫn cài PostgreSQL",
         "Hiếu: ghép và nộp v2.2",
     ]),
-    3: ("Viết SQL: dữ liệu mẫu, truy vấn, trigger, view", [
+    4: ("Viết SQL: dữ liệu mẫu, truy vấn, trigger, view", [
         "Bươc: dữ liệu mẫu, chạy thử toàn bộ SQL",
         "Hiếu: ghép và nộp v3",
     ]),
-    4: ("Làm giao diện, tập bảo vệ, nộp bản cuối", [
+    5: ("Làm giao diện, tập bảo vệ, nộp bản cuối", [
         "Bươc: chạy thử toàn bộ lần cuối",
         "Hiếu: ghép và nộp bản cuối",
         "Cả nhóm: đánh giá chéo",
@@ -61,49 +65,64 @@ WEEKS = {
 # week -> member -> tasks (who / what / where only; how is up to the member)
 TASKS = {
     1: {
-        "Hiếu": ["Viết file mảng con người: 01-requirements/mang-a-con-nguoi.md",
-                 "Đọc và góp ý file mảng của Điệp",
-                 "Ghép và nộp báo cáo v1 + v2.1"],
-        "Điệp": ["Viết file mảng tài trợ: 01-requirements/mang-b-tai-tro.md",
-                 "Đọc và góp ý file mảng của Bươc",
-                 "Vẽ sơ đồ EER chung: 02-design/"],
-        "Bươc": ["Viết file mảng phòng lab: 01-requirements/mang-c-phong-lab.md",
-                 "Đọc và góp ý file mảng của Hiếu",
-                 "Cài PostgreSQL, viết hướng dẫn cài: 03-sql/"],
+        "Hiếu": [f"Viết file mảng {AREA['Hiếu']}: 01-requirements/mang-a-con-nguoi.md"],
+        "Điệp": [f"Viết file mảng {AREA['Điệp']}: 01-requirements/mang-b-tai-tro.md"],
+        "Bươc": [f"Viết file mảng {AREA['Bươc']}: 01-requirements/mang-c-phong-lab.md"],
     },
     2: {
-        "Hiếu": ["Ánh xạ và chuẩn hóa các bảng mảng con người",
-                 "Ghép và nộp báo cáo v2.2"],
-        "Điệp": ["Ánh xạ và chuẩn hóa các bảng mảng tài trợ",
-                 "Từ điển dữ liệu chung, Phụ lục Ánh xạ"],
-        "Bươc": ["Ánh xạ và chuẩn hóa các bảng mảng phòng lab"],
+        "Hiếu": ["Đọc và góp ý file mảng của Điệp",
+                 "Ghép và nộp báo cáo v1 + v2.1"],
+        "Điệp": ["Đọc và góp ý file mảng của Bươc",
+                 "Vẽ sơ đồ EER chung: 02-design/ (xong tối Thứ Sáu)"],
+        "Bươc": [f"Viết file mảng {AREA['Bươc']}: 01-requirements/mang-c-phong-lab.md",
+                 "Đọc và góp ý file mảng của Hiếu",
+                 "Xem lại sơ đồ EER của Điệp (Thứ Bảy)"],
     },
     3: {
-        "Hiếu": ["Lệnh tạo bảng mảng con người, ít nhất 4 truy vấn có dùng bảng mảng khác",
-                 "View lịch sử ra vào, phân quyền GRANT/REVOKE, kiểm tra hiệu năng",
-                 "Khung ứng dụng, ghép và nộp v3"],
-        "Điệp": ["Lệnh tạo bảng mảng tài trợ, ít nhất 4 truy vấn có dùng bảng mảng khác",
-                 "View ngân sách theo khoản tài trợ"],
-        "Bươc": ["Dữ liệu mẫu chung (đầu tuần)",
-                 "Lệnh tạo bảng mảng phòng lab, ít nhất 4 truy vấn có dùng bảng mảng khác",
-                 "2 trigger, chạy thử toàn bộ SQL, kiểm tra ràng buộc"],
+        "Hiếu": [f"Ánh xạ và chuẩn hóa các bảng mảng {AREA['Hiếu']}",
+                 "Ghép và nộp báo cáo v2.2"],
+        "Điệp": [f"Ánh xạ và chuẩn hóa các bảng mảng {AREA['Điệp']}",
+                 "Từ điển dữ liệu chung, Phụ lục Ánh xạ"],
+        "Bươc": [f"Ánh xạ và chuẩn hóa các bảng mảng {AREA['Bươc']}",
+                 "Cài PostgreSQL, viết hướng dẫn cài: 03-sql/"],
     },
     4: {
-        "Hiếu": ["Màn hình cho mảng con người", "Ghép ứng dụng, nộp bản cuối"],
-        "Điệp": ["Màn hình cho mảng tài trợ"],
-        "Bươc": ["Màn hình cho mảng phòng lab", "Chạy thử toàn bộ lần cuối"],
+        "Hiếu": [f"Lệnh tạo bảng mảng {AREA['Hiếu']}, ít nhất 4 truy vấn có dùng bảng mảng khác",
+                 "View lịch sử ra vào, phân quyền GRANT/REVOKE, kiểm tra hiệu năng",
+                 "Khung ứng dụng, ghép và nộp v3"],
+        "Điệp": [f"Lệnh tạo bảng mảng {AREA['Điệp']}, ít nhất 4 truy vấn có dùng bảng mảng khác",
+                 "View ngân sách theo khoản tài trợ"],
+        "Bươc": ["Dữ liệu mẫu chung (đầu tuần)",
+                 f"Lệnh tạo bảng mảng {AREA['Bươc']}, ít nhất 4 truy vấn có dùng bảng mảng khác",
+                 "2 trigger, chạy thử toàn bộ SQL, kiểm tra ràng buộc"],
+    },
+    5: {
+        "Hiếu": [f"Màn hình cho mảng {AREA['Hiếu']}", "Ghép ứng dụng, nộp bản cuối"],
+        "Điệp": [f"Màn hình cho mảng {AREA['Điệp']}"],
+        "Bươc": [f"Màn hình cho mảng {AREA['Bươc']}", "Chạy thử toàn bộ lần cuối"],
     },
 }
-EVERYONE = {4: "Cả nhóm: tập bảo vệ, đánh giá chéo"}
+EVERYONE = {
+    2: "Cả nhóm: sửa file mảng của mình theo góp ý, trước tối Thứ Tư",
+    5: "Cả nhóm: tập bảo vệ, đánh giá chéo",
+}
+
+# week -> one group message sent before the members' tasks on that week's Sunday
+ANNOUNCE = {
+    2: ("📢 [CSDL N4] Đổi kế hoạch: tuần 1 chỉ làm file mảng. "
+        "Góp ý chéo, vẽ EER, nộp v1 + v2.1 dời sang tuần 2; cài PostgreSQL sang tuần 3. "
+        "Các tuần sau lùi 1 tuần, bản cuối nộp tuần 5 (27/12–02/01).\n"
+        "Chi tiết: https://github.com/NTHXXIV/int1313-g4-lab-asset-tracking/blob/main/progress/ke-hoach-nhom.md"),
+}
 
 # week -> (reviewer, author): cross-reviews that get a checkbox in the deadline issue.
 # Keep in sync with the "Đọc và góp ý" lines in TASKS.
-REVIEWS = {1: [("Hiếu", "Điệp"), ("Điệp", "Bươc"), ("Bươc", "Hiếu")]}
+REVIEWS = {2: [("Hiếu", "Điệp"), ("Điệp", "Bươc"), ("Bươc", "Hiếu")]}
 
 # week -> (member -> file due on main by Wednesday evening, who waits for them).
 # Copy the paths from progress/tuan-N-nhiem-vu.md when each week's sheet is written.
 MIDWEEK = {
-    1: ({"Hiếu": "01-requirements/mang-a-con-nguoi.md",
+    2: ({"Hiếu": "01-requirements/mang-a-con-nguoi.md",
          "Điệp": "01-requirements/mang-b-tai-tro.md",
          "Bươc": "01-requirements/mang-c-phong-lab.md"},
         "Điệp cần đủ 3 file mới vẽ được sơ đồ EER chung."),
@@ -264,7 +283,8 @@ def main():
         if not week:
             print(f"{day}: outside the project schedule, nothing to send")
             return
-        for text in build_week_start(week, day):
+        texts = ([ANNOUNCE[week]] if week in ANNOUNCE else []) + build_week_start(week, day)
+        for text in texts:
             if args.dry_run:
                 print(f"ZALO:\n{text}\n")
             else:
