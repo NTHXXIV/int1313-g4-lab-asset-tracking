@@ -62,3 +62,11 @@ Mảng này cung cấp dữ liệu cho việc thống kê và kiểm toán tài 
 - Câu hỏi: Nếu một khoản kinh phí được chia cho nhiều dự án thì cần mô hình thêm thực thể phân bổ kinh phí hay sử dụng liên kết M:N giữa khoản tài trợ và dự án?
 
 ## Góp ý (người đọc lại ghi vào đây)
+
+Người đọc: Hiếu
+
+Phần tài trợ rõ, phân lớp nhà tài trợ hợp lý. Cần bổ sung 2 phần trước khi vẽ EER:
+1. Thiết bị và mượn trả (theo kế hoạch nhóm, mảng B gồm cả thiết bị).
+2. Liên kết dự án với người: chủ nhiệm (Giảng viên – Dự án) và thành viên (Người – Dự án).
+
+Thêm một điểm nhỏ: lớp con dùng khóa của lớp cha (mã nhà tài trợ), không cần khóa riêng.
