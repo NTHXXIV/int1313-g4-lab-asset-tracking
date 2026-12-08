@@ -35,11 +35,11 @@ Chứng chỉ của mảng này cũng là căn cứ cho trigger chặn lấy hó
 |---|---|---|---|
 | Người | số CCCD, họ tên, ngày sinh, email, các số điện thoại | số CCCD | Lớp cha của phân lớp. "các số điện thoại" là thuộc tính đa trị |
 | Sinh viên | mã sinh viên, lớp, ngành | (kế thừa số CCCD) | Lớp con của Người. Mã sinh viên cũng duy nhất |
-| Giảng viên | mã giảng viên, học vị, các công trình công bố | (kế thừa số CCCD) | Lớp con của Người. "các công trình công bố" là thuộc tính đa trị |
+| Giảng viên | mã giảng viên, học vị | (kế thừa số CCCD) | Lớp con của Người |
 | Nhân viên | mã nhân viên, chức vụ | (kế thừa số CCCD) | Lớp con của Người. Chức vụ: kỹ thuật viên, quản lý lab, … |
 | Khoa | mã khoa, tên khoa | mã khoa | |
 | Loại chứng chỉ | mã loại, tên loại, mô tả | mã loại | Ví dụ: "An toàn hóa chất cấp 1" |
-| Chứng chỉ | số chứng chỉ, ngày cấp, ngày hết hạn, còn hạn | số chứng chỉ | Bản chứng chỉ cấp cho một người. "còn hạn" là thuộc tính dẫn xuất (so ngày hết hạn với hôm nay) |
+| Chứng chỉ | số chứng chỉ, ngày cấp, ngày hết hạn, còn hạn | số chứng chỉ | Bản chứng chỉ cấp cho một người. "còn hạn" là thuộc tính dẫn xuất (so ngày hết hạn với hôm nay). Trạng thái tại thời điểm vào (FR-A08) thì so ngày cấp, ngày hết hạn với thời điểm vào, không dùng "còn hạn" |
 | Nhật ký ra vào | thời điểm vào, thời điểm ra, cách kết thúc | khóa riêng phần: thời điểm vào | **Thực thể yếu**, chủ là Người. Thời điểm ra trống = người đó còn trong lab. Cách kết thúc: "bình thường" hoặc "quên đăng xuất" |
 
 **Phân lớp:** Người → {Sinh viên, Giảng viên, Nhân viên}, **chồng lấn (o)**, **toàn phần**.
@@ -55,14 +55,14 @@ Chứng chỉ của mảng này cũng là căn cứ cho trigger chặn lấy hó
 | thuộc loại | Chứng chỉ – Loại chứng chỉ | N:1 | Chứng chỉ: toàn phần; Loại chứng chỉ: một phần | |
 | có lượt vào | Người – Nhật ký ra vào | 1:N | Người: một phần; Nhật ký: toàn phần | **Liên kết xác định** của thực thể yếu (hình thoi kép) |
 | tại | Nhật ký ra vào – Phòng lab (mảng C) | N:1 | Nhật ký: toàn phần; Phòng lab: một phần | Phòng lab do Bươc định nghĩa |
-| ghi nhận | Nhân viên – Nhật ký ra vào | 1:N | Nhân viên: một phần; Nhật ký: toàn phần | Nhân viên ghi nhận lượt vào, lượt ra |
+| ghi nhận | Nhân viên – Nhật ký ra vào | 1:N | Nhân viên: một phần; Nhật ký: toàn phần | Chỉ lưu nhân viên ghi nhận lượt vào (xem giả định ở mục 8) |
 | cho phép tiếp cận | Loại chứng chỉ – Loại nguy hiểm (mảng C) | M:N | Loại chứng chỉ: một phần; Loại nguy hiểm: một phần | Dùng cho BR-A04 và trigger chặn lấy hóa chất |
 
 ## 7. Quy tắc nghiệp vụ
 - BR-A01: Thời điểm ra phải sau thời điểm vào.
 - BR-A02: Một người không được có hai lượt vào chưa có giờ ra cùng lúc.
 - BR-A03: Khi lab đóng cửa (22h00), nhân viên đóng các lượt chưa có giờ ra và ghi cách kết thúc là "quên đăng xuất".
-- BR-A04: Một người (kể cả nhân viên) chỉ được vào phòng lab có loại nguy hiểm X khi có chứng chỉ còn hạn cho phép tiếp cận loại nguy hiểm X.
+- BR-A04: Một người (kể cả nhân viên) chỉ được vào một phòng lab khi có chứng chỉ còn hạn cho phép tiếp cận **mọi** loại nguy hiểm của phòng đó.
 - BR-A05: Sinh viên chỉ được vào lab nguy hiểm khi giảng viên hướng dẫn của mình đang ở trong lab đó.
 - BR-A06: Mỗi sinh viên có tối đa một giảng viên hướng dẫn.
 - BR-A07: Ngày hết hạn của chứng chỉ phải sau ngày cấp.
@@ -72,15 +72,18 @@ Chứng chỉ của mảng này cũng là căn cứ cho trigger chặn lấy hó
 - Phạm vi: không quản lý khóa huấn luyện; chỉ lưu người có chứng chỉ nào, còn hạn hay không.
 - Mở rộng có thể làm sau: cảnh báo hoặc tạm khóa quyền vào lab với người quên đăng xuất nhiều lần.
 - Giả định: chỉ quản lý người của trường; khách tham quan nằm ngoài phạm vi, nên phân lớp là toàn phần.
-- Giả định: một người có thể có nhiều vai trò (chồng lấn). Vì vậy khóa của Người là số CCCD, không dùng mã sinh viên hay mã nhân viên.
+- Giả định: một người có thể có nhiều vai trò (chồng lấn). Vì vậy khóa của Người là số CCCD, không dùng mã sinh viên hay mã nhân viên. Khi ánh xạ (tuần 3) sẽ thêm mã người làm khóa chính, CCCD giữ duy nhất và được mã hóa (NFR-A02).
 - Giả định: mỗi sinh viên có tối đa một giảng viên hướng dẫn (1:N).
 - Giả định: thời hạn chứng chỉ có thể khác nhau giữa sinh viên và giảng viên, nên ngày hết hạn được lưu trên từng chứng chỉ, không tính từ loại chứng chỉ.
 - Giả định: nhân viên cũng cần chứng chỉ khi vào phòng nguy hiểm.
 - Giả định: lab đóng cửa lúc 22h00.
+- Giả định: chỉ lưu nhân viên ghi nhận lượt vào; lượt ra (kể cả lượt đóng lúc 22h00) không lưu người ghi.
+- Giả định: sinh viên chưa có giảng viên hướng dẫn thì không được vào phòng lab nguy hiểm. BR-A05 chỉ kiểm tra lúc vào.
+- Giả định: mỗi người chỉ thuộc một khoa, kể cả khi có nhiều vai trò.
 - Thực tế có nơi chỉ cần một giảng viên bất kỳ có mặt; nhóm chọn quy tắc chặt hơn (BR-A05: giảng viên hướng dẫn của chính sinh viên).
 - Nhật ký ra vào không lưu tên người (lấy qua chủ là Người), không lưu trạng thái chứng chỉ (tính được từ bảng chứng chỉ và thời điểm vào), không lưu hóa chất (thuộc phiếu xuất hóa chất của mảng C).
 - Câu hỏi cho Điệp: quyền vào lab hiện không phụ thuộc khoản tài trợ. Có cần thêm quy tắc "chỉ thành viên dự án mới được vào lab của dự án" không?
-- Câu hỏi cho Bươc: Phòng lab liên kết với Loại nguy hiểm thế nào (một loại hay nhiều loại)? BR-A04 cần biết một phòng có những loại nguy hiểm nào.
+- Đã trả lời (Bươc): Phòng lab – Loại nguy hiểm là M:N, nên BR-A04 yêu cầu chứng chỉ cho mọi loại nguy hiểm của phòng.
 - Ghi chú cho trigger chặn lấy hóa chất nguy hiểm (Bươc viết, Hiếu duyệt): dùng ngày hết hạn của Chứng chỉ và liên kết "cho phép tiếp cận".
 
 ## Góp ý (người đọc lại ghi vào đây)
@@ -101,3 +104,5 @@ Gợi ý:
 9. "thuộc" Người – Khoa: một người vừa là sinh viên khoa X vừa là nhân viên khoa Y thì chỉ lưu được một khoa. Ít gặp, có thể ghi thành giả định.
 
 Đã khớp với mảng C: "cho phép tiếp cận" Loại chứng chỉ – Loại nguy hiểm, Nhật ký "tại" Phòng lab, Nhân viên phụ trách phòng (chức vụ quản lý lab). Mảng C dùng thêm Người (người nhận) và Nhân viên (người cấp phát) cho Phiếu xuất hóa chất.
+
+**Hiếu trả lời (08/12):** đã sửa 2, 3, 7; điểm 1, 4, 5, 9 ghi thành giả định ở mục 8; bỏ qua 6 và 8 cho đơn giản.
