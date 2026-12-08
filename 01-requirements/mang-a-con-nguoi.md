@@ -84,3 +84,20 @@ Chứng chỉ của mảng này cũng là căn cứ cho trigger chặn lấy hó
 - Ghi chú cho trigger chặn lấy hóa chất nguy hiểm (Bươc viết, Hiếu duyệt): dùng ngày hết hạn của Chứng chỉ và liên kết "cho phép tiếp cận".
 
 ## Góp ý (người đọc lại ghi vào đây)
+
+**Bươc góp ý (07/12)**
+
+Nên sửa:
+1. **Khóa của Người là số CCCD, nhưng NFR-A02 lại yêu cầu mã hóa CCCD và chỉ quản lý được xem.** Khóa chính sẽ thành khóa ngoại ở nhiều bảng (Chứng chỉ, Nhật ký ra vào, Phiếu xuất hóa chất của mảng C, …), nên CCCD sẽ lộ ở khắp nơi và khó mã hóa. Đề nghị thêm "mã người" làm khóa; CCCD vẫn là thuộc tính duy nhất (khóa ứng viên), mã hóa riêng. Lý do chọn khóa ở mục 8 (một người nhiều vai trò) vẫn đúng với mã người.
+2. **FR-A08 cần "trạng thái chứng chỉ tại thời điểm vào", nhưng thuộc tính dẫn xuất "còn hạn" so với hôm nay.** View lịch sử ra vào phải so ngày cấp, ngày hết hạn với thời điểm vào, không dùng "còn hạn". Nên ghi rõ ở ghi chú của Chứng chỉ để tuần 4 viết view không nhầm. Trigger xuất hóa chất của mảng C cũng so với thời điểm xuất.
+3. **BR-A04: phòng có nhiều loại nguy hiểm thì sao?** Trả lời câu hỏi của bạn: Phòng lab – Loại nguy hiểm là M:N (xem mục 6 file mảng C). Đề nghị sửa BR-A04 thành "phải có chứng chỉ còn hạn cho **mọi** loại nguy hiểm của phòng", giống BR-C05 khi xuất hóa chất.
+4. **Liên kết "ghi nhận" Nhân viên – Nhật ký chỉ lưu được một nhân viên**, trong khi lượt vào và lượt ra có thể do hai người khác nhau ghi (nhất là BR-A03, nhân viên ca tối đóng lượt). Nên tách thành "ghi nhận vào" (Nhật ký: toàn phần) và "ghi nhận ra" (Nhật ký: một phần), hoặc ghi rõ giả định chỉ lưu người ghi lượt vào.
+
+Gợi ý:
+5. BR-A05 với sinh viên chưa có giảng viên hướng dẫn (liên kết "hướng dẫn" là một phần): sinh viên đó không bao giờ vào được lab nguy hiểm. Nếu đúng ý thì nên ghi thành giả định. Quy tắc cũng chỉ kiểm tra lúc vào; giảng viên ra trước thì sinh viên vẫn ở lại, có cần xử lý không?
+6. Chứng chỉ có thể bị thu hồi trước ngày hết hạn (vi phạm an toàn) không? Nếu có, cần thêm "ngày thu hồi" (có thể trống), và "còn hạn" phải tính cả nó.
+7. "các công trình công bố" của Giảng viên chưa có yêu cầu nào dùng tới. Nên bỏ, hoặc thêm yêu cầu dùng nó, để khi bảo vệ không bị hỏi "lưu để làm gì".
+8. BR-A06 trùng với tỉ lệ 1:N của liên kết "hướng dẫn" (sơ đồ đã thể hiện). Giữ cũng được, nhưng ghi "thể hiện bằng tỉ lệ liên kết" để người đọc biết không cần trigger.
+9. "thuộc" Người – Khoa: một người vừa là sinh viên khoa X vừa là nhân viên khoa Y thì chỉ lưu được một khoa. Ít gặp, có thể ghi thành giả định.
+
+Đã khớp với mảng C: "cho phép tiếp cận" Loại chứng chỉ – Loại nguy hiểm, Nhật ký "tại" Phòng lab, Nhân viên phụ trách phòng (chức vụ quản lý lab). Mảng C dùng thêm Người (người nhận) và Nhân viên (người cấp phát) cho Phiếu xuất hóa chất.
