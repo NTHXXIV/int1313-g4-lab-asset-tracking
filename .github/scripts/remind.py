@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Weekly reminders for the Zalo group.
 
-  deadline (Saturday): open a GitHub issue with the week's checklist and post it to Zalo
+  deadline (Friday):   open a GitHub issue with the week's checklist and post it to Zalo;
+                       the deadline itself is Saturday 23:59, a day later, so a late run still lands before it
   start    (Sunday):   post one message per member with their tasks for the week
   check    (Wednesday): name members whose mid-week files are not on main yet
 
-  python3 .github/scripts/remind.py deadline --dry-run --date 2026-12-05
+  python3 .github/scripts/remind.py deadline --dry-run --date 2026-12-11
   python3 .github/scripts/remind.py start --dry-run --date 2026-11-29
   python3 .github/scripts/remind.py check --dry-run --date 2026-12-02
 
@@ -27,8 +28,8 @@ from datetime import date, datetime, timedelta, timezone
 VN_TZ = timezone(timedelta(hours=7))
 WEEK1_START = date(2026, 11, 29)  # Sunday; weeks run Sunday to Saturday
 PLAN_DAY = WEEK1_START - timedelta(days=1)  # week 0: the day the plan was agreed
-WEDNESDAY, SATURDAY, SUNDAY = 2, 5, 6  # date.weekday()
-KIND_DAYS = {"start": SUNDAY, "check": WEDNESDAY, "deadline": SATURDAY}
+WEDNESDAY, FRIDAY, SUNDAY = 2, 4, 6  # date.weekday()
+KIND_DAYS = {"start": SUNDAY, "check": WEDNESDAY, "deadline": FRIDAY}
 
 MEMBERS = [
     ("Hiếu", "con người, chứng chỉ an toàn, ra vào lab"),
@@ -301,7 +302,8 @@ def main():
             send_zalo(text)
         return
 
-    if day == PLAN_DAY:
+    stamp = (day + timedelta(days=1)).strftime("%d/%m")  # the deadline is the next day, Saturday
+    if day + timedelta(days=1) == PLAN_DAY:
         title, body, zalo = build_plan_day(stamp)
     elif week:
         title, body, zalo = build_deadline(week, stamp)
