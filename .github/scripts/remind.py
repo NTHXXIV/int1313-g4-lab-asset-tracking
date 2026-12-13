@@ -95,7 +95,7 @@ TASKS = {
                  "View ngân sách theo khoản tài trợ"],
         "Bươc": ["Dữ liệu mẫu chung (đầu tuần)",
                  f"Lệnh tạo bảng mảng {AREA['Bươc']}, ít nhất 4 truy vấn có dùng bảng mảng khác",
-                 "2 trigger, chạy thử toàn bộ SQL, kiểm tra ràng buộc"],
+                 "Trigger chặn xuất hóa chất, chạy thử toàn bộ SQL, kiểm tra ràng buộc"],
     },
     5: {
         "Hiếu": [f"Màn hình cho mảng {AREA['Hiếu']}", "Ghép ứng dụng, nộp bản cuối"],
