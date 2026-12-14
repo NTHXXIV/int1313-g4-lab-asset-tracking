@@ -127,6 +127,10 @@ MIDWEEK = {
          "Điệp": "01-requirements/mang-b-tai-tro.md",
          "Bươc": "01-requirements/mang-c-phong-lab.md"},
         "Điệp cần đủ 3 file mới vẽ được sơ đồ EER chung."),
+    3: ({"Hiếu": "02-design/anh-xa-mang-a.md",
+         "Điệp": "02-design/anh-xa-mang-b.md",
+         "Bươc": "02-design/anh-xa-mang-c.md"},
+        "Điệp cần đủ 3 file để làm từ điển dữ liệu và Phụ lục Ánh xạ."),
 }
 
 
