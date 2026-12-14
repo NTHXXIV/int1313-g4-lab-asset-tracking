@@ -14,10 +14,11 @@ Mỗi người lo một mảng từ đầu đến cuối, thêm một việc chu
 | Nguyễn Anh Điệp | Tài trợ, dự án, thiết bị | Vẽ sơ đồ, làm từ điển dữ liệu |
 | Y Bươc ÊBan | Phòng lab, hóa chất, tồn kho | Dữ liệu mẫu, chạy thử toàn bộ SQL |
 
-**Bảng dự kiến của từng mảng** (chốt lại sau tuần 1)
-- Con người: người (sinh viên, giảng viên, nhân viên), khoa, chứng chỉ, khóa huấn luyện, nhật ký ra vào.
-- Tài trợ: nguồn tài trợ, khoản tài trợ, dự án, thành viên dự án, chi tiêu, thiết bị, mượn trả, bảo trì.
-- Phòng lab: phòng thí nghiệm, loại nguy hiểm, hóa chất, tồn kho, phiếu xuất hóa chất.
+**Thực thể của từng mảng** (chốt 13/12, rút gọn bám sát đề: 16 thực thể)
+- Con người: người (sinh viên, giảng viên, nhân viên), chứng chỉ, nhật ký ra vào.
+- Tài trợ: nhà tài trợ, khoản tài trợ, dự án, thiết bị.
+- Phòng lab: phòng thí nghiệm, loại nguy hiểm, hóa chất (hóa chất nguy hiểm), lô hóa chất, phiếu xuất hóa chất.
+- Đã bỏ: khoa, loại chứng chỉ, giảng viên hướng dẫn, mượn trả, thành viên dự án, phân lớp nhà tài trợ, cảnh báo tồn kho, định mức. Mỗi thực thể kéo theo bảng, từ điển dữ liệu, dữ liệu mẫu và màn hình ở các tuần sau, nên chỉ giữ phần đề bài cần.
 
 ## 2. Lịch 5 tuần
 
@@ -54,9 +55,8 @@ Thiết kế khái niệm chiếm tuần 1–2, sau đó mỗi tuần một giai
 
 ### Tuần 4 – Cài đặt & truy vấn (mục 4, 5)
 - Mỗi người: lệnh tạo bảng của mảng mình, ít nhất 4 truy vấn phức tạp (Join, Subquery, hàm tổng hợp) có dùng bảng của mảng khác → cả nhóm ≥ 12 truy vấn.
-- Trigger và view (giảng viên yêu cầu "2 Trigger/View", nhóm làm 2 + 2 cho chắc):
+- Trigger và view (giảng viên yêu cầu "2 Trigger/View", nhóm làm 1 trigger + 2 view):
   - Trigger chặn lấy hóa chất nguy hiểm khi không có chứng chỉ còn hạn: Bươc viết, Hiếu duyệt.
-  - Trigger cảnh báo tồn kho hóa chất dưới mức tối thiểu: Bươc.
   - View ngân sách theo khoản tài trợ: Điệp.
   - View lịch sử ra vào kèm trạng thái chứng chỉ: Hiếu.
 - Bươc: dữ liệu mẫu chung (làm đầu tuần), chạy thử toàn bộ script, bài kiểm tra ràng buộc (mục 5.1).
