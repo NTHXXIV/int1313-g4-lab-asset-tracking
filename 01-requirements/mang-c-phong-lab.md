@@ -57,7 +57,7 @@ Mảng này chứa trigger chặn xuất hóa chất nguy hiểm cho người kh
 | của | Lô hóa chất – Hóa chất | N:1 | Lô: toàn phần; Hóa chất: một phần | |
 | cất tại | Lô hóa chất – Phòng lab | N:1 | Lô: toàn phần; Phòng lab: một phần | |
 | xuất từ | Phiếu xuất – Lô hóa chất | N:1 | Phiếu: toàn phần; Lô: một phần | |
-| nhận | Người (mảng A) – Phiếu xuất | 1:N | Người: một phần; Phiếu: toàn phần | Người nhận hóa chất |
+| lấy | Người (mảng A) – Phiếu xuất | 1:N | Người: một phần; Phiếu: toàn phần | Người nhận hóa chất. Đặt tên "lấy" để khác liên kết "nhận" (Dự án – Khoản tài trợ) của mảng B |
 | dùng cho | Phiếu xuất – Dự án nghiên cứu (mảng B) | N:1 | Phiếu: một phần; Dự án: một phần | Xuất cho giờ thực hành của môn học thì để trống |
 
 ## 7. Quy tắc nghiệp vụ
@@ -72,7 +72,7 @@ Mảng này chứa trigger chặn xuất hóa chất nguy hiểm cho người kh
 ## 8. Câu hỏi / giả định
 - Trả lời Hiếu: Phòng lab – Loại nguy hiểm là M:N. Đề nghị BR-A04 thống nhất với BR-C05: vào phòng phải có chứng chỉ cho **mọi** loại nguy hiểm của phòng.
 - Giả định: một lô cất cố định tại một phòng. Chuyển lô giữa các phòng nằm ngoài phạm vi.
-- Giả định: mỗi hóa chất có một đơn vị tính (g, ml, …); số lượng của lô, phiếu xuất và mức tồn tối thiểu đều theo đơn vị đó.
+- Giả định: mỗi hóa chất có một đơn vị tính (g, ml, …); số lượng của lô và phiếu xuất đều theo đơn vị đó.
 - Giả định: một phiếu xuất lấy từ đúng một lô. Cần lấy từ hai lô thì lập hai phiếu.
 - Phiếu xuất là thực thể, không phải liên kết M:N Người – Lô, vì một người có thể lấy cùng một lô nhiều lần (đúng câu hỏi gợi ý trong mẫu).
 - Tuần 3 có thể lưu "số lượng còn lại" trên bảng lô để truy vấn nhanh, khi đó trigger phải cập nhật nó sau mỗi phiếu xuất. Nếu làm vậy cần ghi rõ lý do khi chứng minh chuẩn hóa.
@@ -80,6 +80,7 @@ Mảng này chứa trigger chặn xuất hóa chất nguy hiểm cho người kh
 - Rút gọn 13/12 (bám sát đề): bỏ Cảnh báo tồn kho và định mức (trigger thứ hai), khoa của phòng, nhân viên cấp phát trên phiếu, "mua bằng" của lô, "các tên gọi khác" của hóa chất.
 - Câu hỏi cho Hiếu: có cần bắt buộc người nhận đang có mặt trong phòng (có lượt vào chưa có giờ ra) lúc xuất không? Đề nghị không, để trigger đơn giản.
 - Câu hỏi cho Hiếu: có muốn thêm quy tắc chặn lượt vào khi số người trong phòng đã bằng sức chứa không?
+- Trả lời (Hiếu, 14/12): 1. Không, trigger chỉ kiểm tra chứng chỉ. 2. Không, sức chứa chỉ dùng cho truy vấn.
 - Đã trả lời (13/12): bỏ "mua bằng" của lô; Thiết bị đã có "đặt tại" Phòng lab (N:1); không làm thành viên dự án.
 
 ## Góp ý (người đọc lại ghi vào đây)

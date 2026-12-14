@@ -67,7 +67,8 @@ Chứng chỉ của mảng này cũng là căn cứ cho trigger chặn lấy hó
 - Giả định: nhân viên cũng cần chứng chỉ khi vào phòng nguy hiểm.
 - Giả định: lab đóng cửa lúc 22h00.
 - Nhật ký ra vào không lưu tên người (lấy qua chủ là Người), không lưu trạng thái chứng chỉ (tính được từ bảng chứng chỉ và thời điểm vào), không lưu hóa chất (thuộc phiếu xuất hóa chất của mảng C).
-- Câu hỏi cho Điệp: quyền vào lab hiện không phụ thuộc khoản tài trợ. Có cần thêm quy tắc "chỉ thành viên dự án mới được vào lab của dự án" không?
+- Câu hỏi cho Điệp: quyền vào lab hiện không phụ thuộc khoản tài trợ. Có cần thêm quy tắc "chỉ thành viên dự án mới được vào lab của dự án" không? Đã trả lời (13/12): không, vì phạm vi rút gọn không làm thành viên dự án.
+- Nhật ký ra vào là thực thể (yếu), không phải liên kết M:N Người – Phòng lab, vì một người có thể vào cùng một phòng nhiều lần, mà một cặp thực thể chỉ có một thể hiện liên kết (giống Phiếu xuất của mảng C).
 - Đã trả lời (Bươc): Phòng lab – Loại nguy hiểm là M:N, nên BR-A04 yêu cầu chứng chỉ cho mọi loại nguy hiểm của phòng.
 - Ghi chú cho trigger chặn lấy hóa chất nguy hiểm (Bươc viết, Hiếu duyệt): dùng ngày hết hạn của Chứng chỉ và liên kết "cho phép tiếp cận".
 

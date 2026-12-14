@@ -17,34 +17,39 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from chen import ER  # noqa: E402
 
-S = 2.4  # inches per grid step
+S = 3.0  # inches per grid step
 GRID = {  # entity (or specialization circle "o:" + superclass) -> grid position (x, y)
-    "THIẾT BỊ": (1, 4),
-    "CHỨNG CHỈ": (3, 4),
+    "CHỨNG CHỈ": (2, 4),
     "LOẠI NGUY HIỂM": (5, 4),
-    "KHOẢN TÀI TRỢ": (0, 3),
-    "SINH VIÊN": (1, 3),
-    "NHÂN VIÊN": (2, 3),
+    "NGƯỜI": (0, 3),
+    "NHÂN VIÊN": (1, 3),
     "PHÒNG LAB": (4, 3),
+    "o:NGƯỜI": (0, 2),
     "GIẢNG VIÊN": (1, 2),
-    "o:NGƯỜI": (2, 2),
-    "NHẬT KÝ RA VÀO": (3, 2),
-    "NHÀ TÀI TRỢ": (0, 1),
-    "NGƯỜI": (2, 1),
-    "LÔ HÓA CHẤT": (4, 1),
-    "HÓA CHẤT NGUY HIỂM": (5, 1),
-    "DỰ ÁN": (1, 0),
-    "PHIẾU XUẤT": (3, 0),
-    "HÓA CHẤT": (5, 0)
+    "LÔ HÓA CHẤT": (3, 2),
+    "HÓA CHẤT NGUY HIỂM": (6, 2),
+    "SINH VIÊN": (0, 1),
+    "DỰ ÁN": (3, 1),
+    "NHẬT KÝ RA VÀO": (4, 1),
+    "HÓA CHẤT": (5, 1),
+    "THIẾT BỊ": (6, 1),
+    "PHIẾU XUẤT": (1, 0),
+    "NHÀ TÀI TRỢ": (3, 0),
+    "KHOẢN TÀI TRỢ": (5, 0)
 }
 ATTR = {  # attribute name -> grid position, when the automatic spot is too tight
+    "Thời điểm vào": (4, 0.72),
+    "Mã hóa chất": (5, 0.72),
 }
 MID = {  # relationship id -> grid position, to move a diamond off the midpoint
+    "c.cua": (4.42, 1.45),   # off the TẠI line
+    "b.nhan": (4.2, 0.3),    # leave room for the keys under NHẬT KÝ RA VÀO
 }
 
 
 def build():
-    d = ER("eer", pinned=True)
+    d = ER("eer", pinned=True, labelloc="b", fontsize="16",
+           label="Chỉ vẽ thuộc tính khóa. Thuộc tính đầy đủ của từng thực thể ở mục 5 của ba file mảng (và bảng thực thể trong báo cáo).")
     P = {k: (x * S, y * S) for k, (x, y) in GRID.items()}
     segs = []  # drawn lines, used to place attributes where there is room
 
@@ -73,12 +78,12 @@ def build():
         """Rough half-width / half-height (inches) of a node, to keep attributes off other shapes."""
         label = nid.split(".")[-1]
         if nid in GRID and ":" in nid:
-            return 0.15, 0.15
+            return 0.21, 0.21
         if nid in GRID:
-            return len(nid) * 0.045 + 0.15, 0.2
+            return len(nid) * 0.062 + 0.2, 0.27
         if nid in attrs:
-            return len(label) * 0.04 + 0.12, 0.15
-        return 0.65, 0.28  # diamond
+            return len(label) * 0.055 + 0.15, 0.2
+        return 0.85, 0.37  # diamond
 
     def clearance(p, hw, hh, owner):
         """Distance from a box at p to the nearest drawn line or other node (0 when touching)."""
@@ -103,7 +108,7 @@ def build():
     def K(owner, name, kind="key"):
         ox, oy = P[owner]
         w, h = size(owner)
-        aw, ah = len(name) * 0.04 + 0.12, 0.15
+        aw, ah = len(name) * 0.055 + 0.15, 0.2
         cands = [(0, h + ah + 0.25), (0, -(h + ah + 0.25)), (w + aw + 0.2, 0), (-(w + aw + 0.2), 0)]
         cands += [(sx * (w * 0.7), sy * (h + ah + 0.3)) for sx in (1, -1) for sy in (1, -1)]
         cands += [(sx * (w + aw + 0.1), sy * (h + ah + 0.2)) for sx in (1, -1) for sy in (1, -1)]
@@ -138,13 +143,13 @@ def build():
     R("c.cua", "CỦA", ("LÔ HÓA CHẤT", "N", T), ("HÓA CHẤT", "1"))
     R("c.cattai", "CẤT TẠI", ("LÔ HÓA CHẤT", "N", T), ("PHÒNG LAB", "1"))
     R("c.xuattu", "XUẤT TỪ", ("PHIẾU XUẤT", "N", T), ("LÔ HÓA CHẤT", "1"))
-    R("c.nhan", "NHẬN", ("NGƯỜI", "1"), ("PHIẾU XUẤT", "N", T))
+    R("c.lay", "LẤY", ("NGƯỜI", "1"), ("PHIẾU XUẤT", "N", T))
     R("c.dungcho", "DÙNG CHO", ("PHIẾU XUẤT", "N"), ("DỰ ÁN", "1"))
 
     # Key attributes (subclasses inherit the superclass key)
     for owner, key in (("NGƯỜI", "Số CCCD"), ("CHỨNG CHỈ", "Số chứng chỉ"), ("NHÀ TÀI TRỢ", "Mã nhà tài trợ"),
                        ("DỰ ÁN", "Mã dự án"), ("KHOẢN TÀI TRỢ", "Mã tài trợ"), ("THIẾT BỊ", "Mã thiết bị"),
-                       ("PHÒNG LAB", "Mã phòng"), ("LOẠI NGUY HIỂM", "Mã loại NH"), ("HÓA CHẤT", "Mã hóa chất"),
+                       ("PHÒNG LAB", "Mã phòng"), ("LOẠI NGUY HIỂM", "Mã loại nguy hiểm"), ("HÓA CHẤT", "Mã hóa chất"),
                        ("LÔ HÓA CHẤT", "Mã lô"), ("PHIẾU XUẤT", "Số phiếu")):
         K(owner, key)
     K("NHẬT KÝ RA VÀO", "Thời điểm vào", "partial")

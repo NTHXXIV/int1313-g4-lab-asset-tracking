@@ -42,7 +42,7 @@ class ER:
 
     def _node(self, nid, label, pos=None, **a):
         a.setdefault("fontname", FONT)
-        a.setdefault("fontsize", "11")
+        a.setdefault("fontsize", "15")
         if pos:
             a["pos"] = f"{pos[0]},{pos[1]}!"
             self.pos[nid] = pos
@@ -72,7 +72,7 @@ class ER:
             a["peripheries"] = "2"
         elif kind == "derived":
             a["style"] = "dashed"
-        self._node(nid, label, pos, shape="ellipse", html=html, margin="0.04,0.02", height="0.3", **a)
+        self._node(nid, label, pos, shape="ellipse", html=html, margin="0.04,0.02", height="0.4", **a)
         self.edges.append(f'"{owner}" -- "{nid}" [len={length}];')
         return nid
 
@@ -81,7 +81,7 @@ class ER:
         nid = nid or name
         self._node(nid, name.replace("_", "_\\n") if len(name) > 11 else name, pos, shape="diamond",
                    style="filled", fillcolor=FILL, peripheries="2" if identifying else "1",
-                   margin="0.02,0.02", height="0.55")
+                   margin="0.02,0.02", height="0.7")
         for end in ends:
             ent, lab = end[0], end[1]
             total = len(end) > 2 and end[2]
@@ -91,7 +91,7 @@ class ER:
             where = (f'headlabel="{text}" labeldistance="2.3" labelangle="25"' if self.minmax
                      else f'label="{text}"')
             self.edges.append(f'"{nid}" -- "{ent}" [len={length} color="{color}" {where} '
-                              f'fontname="{FONT}" fontsize="10"];')
+                              f'fontname="{FONT}" fontsize="14"];')
         return nid
 
     def edge(self, a, b, **attrs):
@@ -118,16 +118,21 @@ class ER:
         '' with one subclass draws a direct line, no circle. total = double line from the superclass.
         Each subclass line carries the subset mark."""
         color = "black:invis:black" if total else "black"
-        mark = dict(label="⊂", fontname=FONT, fontsize="13")
+
+        def mark(sub, toward):
+            # subset symbol with its open side facing the superclass (or circle) it points to
+            dx, dy = (self.pos[toward][0] - self.pos[sub][0], self.pos[toward][1] - self.pos[sub][1]) \
+                if sub in self.pos and toward in self.pos else (0, 1)
+            sym = ("⊂" if dx > 0 else "⊃") if abs(dx) > abs(dy) else ("∪" if dy > 0 else "∩")
+            return f'label="{sym}" fontname="{FONT}" fontsize="20"'
+
         if not kind:
             for s in subs:
-                self.edges.append(f'"{sup}" -- "{s}" [len={length} color="{color}" '
-                                  + " ".join(f'{k}="{v}"' for k, v in mark.items()) + "];")
+                self.edges.append(f'"{sup}" -- "{s}" [len={length} color="{color}" {mark(s, sup)}];')
             return None
         nid = nid or f"{sup}.{kind}"
-        self._node(nid, kind, pos, shape="circle", width="0.3", fixedsize="true", fontsize="12")
+        self._node(nid, kind, pos, shape="circle", width="0.42", fixedsize="true", fontsize="16")
         self.edges.append(f'"{sup}" -- "{nid}" [len={length} color="{color}"];')
         for s in subs:
-            self.edges.append(f'"{nid}" -- "{s}" [len={length} '
-                              + " ".join(f'{k}="{v}"' for k, v in mark.items()) + "];")
+            self.edges.append(f'"{nid}" -- "{s}" [len={length} {mark(s, nid)}];')
         return nid
