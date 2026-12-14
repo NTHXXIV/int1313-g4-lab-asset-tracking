@@ -78,7 +78,7 @@ Thiết kế khái niệm chiếm tuần 1–2, sau đó mỗi tuần một giai
 
 ## 5. Báo cáo tiến độ hằng tuần (giảng viên yêu cầu)
 
-Hiếu viết `progress/tuan-N.md` sau mỗi hạn nộp: đã xong, chưa xong, ai làm phần nào, ai làm giúp ai, phần nào có dùng AI.
+Hiếu viết `progress/tuan-N.md` sau mỗi hạn nộp, ngắn gọn: tiến độ chung, và bảng các sản phẩm của tuần (người làm, % hoàn thành).
 Đây cũng là bằng chứng cho đánh giá chéo (15%), vì giảng viên xét phần đóng góp của từng người vào điểm nhóm.
 
 ## 6. Việc còn mở
