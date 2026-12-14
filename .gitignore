@@ -24,3 +24,4 @@ node_modules/
 # Word / Office lock and temp files
 ~$*
 *.tmp
+.~lock.*#
