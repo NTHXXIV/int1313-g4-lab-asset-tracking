@@ -5,7 +5,7 @@ Người viết: Nguyễn Anh Điệp. Phần thiết bị và chủ nhiệm d�
 Mảng tài trợ nghiên cứu quản lý các nguồn kinh phí phục vụ hoạt động nghiên cứu của trường.
 Một dự án nghiên cứu có thể nhận tài trợ từ nhiều nhà tài trợ khác nhau.
 Cán bộ quản lý nghiên cứu dùng dữ liệu này để theo dõi nguồn kinh phí, giá trị tài trợ và thời gian cấp kinh phí.
-Thông tin tài trợ còn được sử dụng để mua thiết bị phòng thí nghiệm và hóa chất.
+Thông tin tài trợ còn được sử dụng để mua thiết bị phòng thí nghiệm.
 Mảng này cũng quản lý thiết bị (mua bằng khoản tài trợ nào, đặt ở phòng lab nào) và chủ nhiệm của từng dự án.
 Mảng này cung cấp dữ liệu cho việc thống kê và kiểm toán tài chính nghiên cứu.
 
