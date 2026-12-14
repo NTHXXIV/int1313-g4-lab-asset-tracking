@@ -2,7 +2,7 @@
 
 ## Thay đổi kế hoạch
 
-Tuần đầu cả nhóm còn bỡ ngỡ, nên tuần 1 chỉ làm file mảng. Góp ý chéo, sơ đồ EER và nộp v1 + v2.1 dời sang tuần 2, cài PostgreSQL dời sang tuần 3 (tuần 4 mới dùng). Các tuần sau lùi 1 tuần, kế hoạch thành 5 tuần (xem `ke-hoach-nhom.md`).
+Tuần đầu cả nhóm còn bỡ ngỡ, nên tuần 1 chỉ làm file mảng. Góp ý chéo, sơ đồ EER và báo cáo v1 + v2.1 dời sang tuần 2, cài PostgreSQL dời sang tuần 3 (tuần 4 mới dùng). Các tuần sau lùi 1 tuần, kế hoạch thành 5 tuần (xem `ke-hoach-nhom.md`).
 
 ## Tình trạng file mảng
 

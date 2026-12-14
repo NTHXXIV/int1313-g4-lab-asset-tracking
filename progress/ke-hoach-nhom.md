@@ -10,7 +10,7 @@ Mỗi người lo một mảng từ đầu đến cuối, thêm một việc chu
 
 | Thành viên | Mảng | Việc chung |
 |---|---|---|
-| Nguyễn Trung Hiếu | Con người, chứng chỉ an toàn, ra vào lab | Ghép bài, nộp, viết báo cáo tiến độ tuần |
+| Nguyễn Trung Hiếu | Con người, chứng chỉ an toàn, ra vào lab | Ghép báo cáo, viết báo cáo tiến độ tuần |
 | Nguyễn Anh Điệp | Tài trợ, dự án, thiết bị | Vẽ sơ đồ, làm từ điển dữ liệu |
 | Y Bươc ÊBan | Phòng lab, hóa chất, tồn kho | Dữ liệu mẫu, chạy thử toàn bộ SQL |
 
@@ -24,14 +24,14 @@ Mỗi người lo một mảng từ đầu đến cuối, thêm một việc chu
 
 Thiết kế khái niệm chiếm tuần 1–2, sau đó mỗi tuần một giai đoạn. Ai làm phần mảng nấy. Tuần chạy từ Chủ nhật đến Thứ Bảy.
 
-| Tuần | Thời gian | Giai đoạn | Phiên bản nộp |
+| Tuần | Thời gian | Giai đoạn | Phiên bản báo cáo |
 |---|---|---|---|
 | 0 | 28/11 | Chốt phân công | – |
 | 1 | 29/11–05/12 | Viết file mảng: cần lưu gì, ràng buộc gì | – |
 | 2 | 06/12–12/12 | Góp ý chéo, sửa file mảng, vẽ sơ đồ EER | v1 + v2.1 |
 | 3 | 13/12–19/12 | Chuyển sơ đồ thành bảng, chuẩn hóa | v2.2 |
 | 4 | 20/12–26/12 | Viết SQL (dữ liệu mẫu, truy vấn, trigger, view) | v3 |
-| 5 | 27/12–02/01 | Làm giao diện, tập bảo vệ, nộp bản cuối | Bản cuối |
+| 5 | 27/12–02/01 | Làm giao diện, tập bảo vệ, hoàn thiện bản cuối | Bản cuối |
 
 > Dời lịch 1 tuần (chốt 05/12): tuần 1 chỉ kịp viết file mảng, phần còn lại sang tuần 2, các tuần sau lùi theo.
 > Nếu giảng viên cho hạn cuối sớm hơn 02/01, cả nhóm dồn lịch lại.
@@ -45,13 +45,13 @@ Thiết kế khái niệm chiếm tuần 1–2, sau đó mỗi tuần một giai
 - Tuần 2, mỗi người: góp ý file mảng của một bạn, sửa file mảng của mình theo góp ý (trước tối Thứ Tư).
 - Tuần 2, Điệp: vẽ sơ đồ EER chung, có phân lớp / tổng quát hóa (xong tối Thứ Sáu).
 - Tuần 2, Bươc: xem lại sơ đồ EER của Điệp (Thứ Bảy).
-- Tuần 2, Hiếu: ghép mục 1 và 2.1, viết giới thiệu tóm tắt, nộp v1 + v2.1.
+- Tuần 2, Hiếu: ghép mục 1 và 2.1, viết giới thiệu tóm tắt, ra báo cáo v1 + v2.1.
 
 ### Tuần 3 – Thiết kế logic & chuẩn hóa (mục 2.2, 2.3, 3)
 - Mỗi người: ánh xạ bảng của mảng mình theo quy tắc Elmasri, khóa chính, khóa ngoại, phụ thuộc hàm, chứng minh 3NF/BCNF.
 - Điệp: từ điển dữ liệu chung, Phụ lục Ánh xạ (EER → sơ đồ Crow's Foot).
 - Bươc: cài PostgreSQL, viết hướng dẫn cài cho cả nhóm (dùng từ tuần 4).
-- Hiếu: ghép, nộp v2.2.
+- Hiếu: ghép báo cáo v2.2.
 
 ### Tuần 4 – Cài đặt & truy vấn (mục 4, 5)
 - Mỗi người: lệnh tạo bảng của mảng mình, ít nhất 4 truy vấn phức tạp (Join, Subquery, hàm tổng hợp) có dùng bảng của mảng khác → cả nhóm ≥ 12 truy vấn.
@@ -60,11 +60,11 @@ Thiết kế khái niệm chiếm tuần 1–2, sau đó mỗi tuần một giai
   - View ngân sách theo khoản tài trợ: Điệp.
   - View lịch sử ra vào kèm trạng thái chứng chỉ: Hiếu.
 - Bươc: dữ liệu mẫu chung (làm đầu tuần), chạy thử toàn bộ script, bài kiểm tra ràng buộc (mục 5.1).
-- Hiếu: phân quyền GRANT/REVOKE (mục 5.2), bài kiểm tra hiệu năng có/không có index (mục 4.2), ghép, nộp v3.
+- Hiếu: phân quyền GRANT/REVOKE (mục 5.2), bài kiểm tra hiệu năng có/không có index (mục 4.2), ghép báo cáo v3.
 
 ### Tuần 5 – Tích hợp & bảo vệ
 - Mỗi người: màn hình xem / thêm / sửa dữ liệu cho mảng của mình.
-- Hiếu: khung ứng dụng và kết nối CSDL (dựng sớm, từ tuần 4), ghép, nộp bản cuối.
+- Hiếu: khung ứng dụng và kết nối CSDL (dựng sớm, từ tuần 4), ghép bản cuối.
 - Bươc: chạy thử toàn bộ lần cuối.
 - Cả nhóm: tập bảo vệ (mỗi người giải thích và viết truy vấn trên bảng của người khác), đánh giá chéo.
 
@@ -78,7 +78,7 @@ Thiết kế khái niệm chiếm tuần 1–2, sau đó mỗi tuần một giai
 
 ## 5. Báo cáo tiến độ hằng tuần (giảng viên yêu cầu)
 
-Hiếu viết `progress/tuan-N.md` sau mỗi hạn nộp: đã xong, chưa xong, ai làm phần nào, ai làm giúp ai, phần nào có dùng AI.
+Hiếu viết `progress/tuan-N.md` sau mỗi hạn chót tuần, ngắn gọn: tiến độ chung, và bảng các sản phẩm của tuần (người làm, % hoàn thành).
 Đây cũng là bằng chứng cho đánh giá chéo (15%), vì giảng viên xét phần đóng góp của từng người vào điểm nhóm.
 
 ## 6. Việc còn mở

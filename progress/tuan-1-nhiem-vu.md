@@ -2,7 +2,7 @@
 
 Giai đoạn: **Thiết kế khái niệm**, phần 1 – xác định cần lưu gì, ràng buộc gì. Hạn chót 23h59 Thứ Bảy 05/12.
 
-> **Đã dời (05/12):** tuần 1 chỉ còn viết file mảng. Góp ý chéo, sơ đồ EER và nộp v1 + v2.1 chuyển sang [tuần 2](tuan-2-nhiem-vu.md), cài PostgreSQL sang tuần 3. Các tuần sau lùi 1 tuần (xem `ke-hoach-nhom.md`).
+> **Đã dời (05/12):** tuần 1 chỉ còn viết file mảng. Góp ý chéo, sơ đồ EER và báo cáo v1 + v2.1 chuyển sang [tuần 2](tuan-2-nhiem-vu.md), cài PostgreSQL sang tuần 3. Các tuần sau lùi 1 tuần (xem `ke-hoach-nhom.md`).
 
 ## Ai cũng làm
 
