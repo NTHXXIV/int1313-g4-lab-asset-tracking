@@ -44,20 +44,20 @@ WEEKS = {
     1: ("Viết file mảng: cần lưu gì, ràng buộc gì", []),
     2: ("Góp ý chéo, sửa file mảng, vẽ sơ đồ EER", [
         "Điệp: sơ đồ EER chung",
-        "Hiếu: ghép và nộp v1 + v2.1",
+        "Hiếu: ghép báo cáo v1 + v2.1",
     ]),
     3: ("Chuyển sơ đồ thành bảng, chuẩn hóa", [
         "Điệp: từ điển dữ liệu, Phụ lục Ánh xạ",
         "Bươc: hướng dẫn cài PostgreSQL",
-        "Hiếu: ghép và nộp v2.2",
+        "Hiếu: ghép báo cáo v2.2",
     ]),
     4: ("Viết SQL: dữ liệu mẫu, truy vấn, trigger, view", [
         "Bươc: dữ liệu mẫu, chạy thử toàn bộ SQL",
-        "Hiếu: ghép và nộp v3",
+        "Hiếu: ghép báo cáo v3",
     ]),
-    5: ("Làm giao diện, tập bảo vệ, nộp bản cuối", [
+    5: ("Làm giao diện, tập bảo vệ, hoàn thiện bản cuối", [
         "Bươc: chạy thử toàn bộ lần cuối",
-        "Hiếu: ghép và nộp bản cuối",
+        "Hiếu: ghép bản cuối",
         "Cả nhóm: đánh giá chéo",
     ]),
 }
@@ -72,7 +72,7 @@ TASKS = {
     },
     2: {
         "Hiếu": ["Đọc và góp ý file mảng của Điệp",
-                 "Ghép và nộp báo cáo v1 + v2.1"],
+                 "Ghép báo cáo v1 + v2.1"],
         "Điệp": ["Đọc và góp ý file mảng của Bươc",
                  "Vẽ sơ đồ EER chung: 02-design/ (xong tối Thứ Sáu)"],
         "Bươc": [f"Viết file mảng {AREA['Bươc']}: 01-requirements/mang-c-phong-lab.md",
@@ -81,7 +81,7 @@ TASKS = {
     },
     3: {
         "Hiếu": [f"Ánh xạ và chuẩn hóa các bảng mảng {AREA['Hiếu']}",
-                 "Ghép và nộp báo cáo v2.2"],
+                 "Ghép báo cáo v2.2"],
         "Điệp": [f"Ánh xạ và chuẩn hóa các bảng mảng {AREA['Điệp']}",
                  "Từ điển dữ liệu chung, Phụ lục Ánh xạ"],
         "Bươc": [f"Ánh xạ và chuẩn hóa các bảng mảng {AREA['Bươc']}",
@@ -90,7 +90,7 @@ TASKS = {
     4: {
         "Hiếu": [f"Lệnh tạo bảng mảng {AREA['Hiếu']}, ít nhất 4 truy vấn có dùng bảng mảng khác",
                  "View lịch sử ra vào, phân quyền GRANT/REVOKE, kiểm tra hiệu năng",
-                 "Khung ứng dụng, ghép và nộp v3"],
+                 "Khung ứng dụng, ghép báo cáo v3"],
         "Điệp": [f"Lệnh tạo bảng mảng {AREA['Điệp']}, ít nhất 4 truy vấn có dùng bảng mảng khác",
                  "View ngân sách theo khoản tài trợ"],
         "Bươc": ["Dữ liệu mẫu chung (đầu tuần)",
@@ -98,7 +98,7 @@ TASKS = {
                  "Trigger chặn xuất hóa chất, chạy thử toàn bộ SQL, kiểm tra ràng buộc"],
     },
     5: {
-        "Hiếu": [f"Màn hình cho mảng {AREA['Hiếu']}", "Ghép ứng dụng, nộp bản cuối"],
+        "Hiếu": [f"Màn hình cho mảng {AREA['Hiếu']}", "Ghép ứng dụng và bản cuối"],
         "Điệp": [f"Màn hình cho mảng {AREA['Điệp']}"],
         "Bươc": [f"Màn hình cho mảng {AREA['Bươc']}", "Chạy thử toàn bộ lần cuối"],
     },
@@ -111,8 +111,8 @@ EVERYONE = {
 # week -> one group message sent before the members' tasks on that week's Sunday
 ANNOUNCE = {
     2: ("📢 [CSDL N4] Đổi kế hoạch: tuần 1 chỉ làm file mảng. "
-        "Góp ý chéo, vẽ EER, nộp v1 + v2.1 dời sang tuần 2; cài PostgreSQL sang tuần 3. "
-        "Các tuần sau lùi 1 tuần, bản cuối nộp tuần 5 (27/12–02/01).\n"
+        "Góp ý chéo, vẽ EER, báo cáo v1 + v2.1 dời sang tuần 2; cài PostgreSQL sang tuần 3. "
+        "Các tuần sau lùi 1 tuần, bản cuối ở tuần 5 (27/12–02/01).\n"
         "Chi tiết: https://github.com/NTHXXIV/int1313-g4-lab-asset-tracking/blob/main/progress/ke-hoach-nhom.md"),
 }
 
@@ -161,7 +161,7 @@ def build_plan_day(stamp):
 
 def build_deadline(week, stamp):
     phase, shared = WEEKS[week]
-    title = f"[Tuần {week}] Hạn nộp Thứ Bảy {stamp}"
+    title = f"[Tuần {week}] Hạn chót Thứ Bảy {stamp}"
     own = [f"- [ ] {name}: phần mảng {area} đã đẩy lên" for name, area in MEMBERS]
     own += [f"- [ ] {who}: góp ý file mảng của {author}" for who, author in REVIEWS.get(week, [])]
     own = "\n".join(own)

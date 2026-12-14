@@ -7,4 +7,4 @@
 | File mảng A, B, C: yêu cầu, quy tắc nghiệp vụ, thực thể và liên kết | Hiếu (A), Điệp (B), Bươc (C) | 100% |
 | Rút gọn phạm vi: 22 → 16 thực thể, bám sát đề | Hiếu đề xuất, cả nhóm duyệt | 100% |
 | Sơ đồ EER | Điệp (bản đầu), Hiếu (bản theo phạm vi rút gọn) | 100% |
-| Báo cáo v2.1: tóm tắt, mục 1, 2.1 | Hiếu | 100%, chưa nộp |
+| Báo cáo v2.1: tóm tắt, mục 1, 2.1 | Hiếu | 100% |
