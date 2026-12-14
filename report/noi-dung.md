@@ -115,7 +115,7 @@ Mô hình gồm 16 kiểu thực thể (trong đó Nhật ký ra vào là thực
 
 ![Hình 1. Sơ đồ EER của hệ thống (ký hiệu Elmasri, chỉ vẽ thuộc tính khóa)](../02-design/eer-v2.png)
 
-Ký hiệu trong hình: hình chữ nhật là kiểu thực thể, khung đôi là thực thể yếu; hình thoi là kiểu liên kết, hình thoi đôi là liên kết xác định; hình bầu dục gạch chân là khóa, gạch chân đứt là khóa riêng phần; nét đôi là tham gia toàn phần; 1, N, M là tỉ lệ liên kết; vòng tròn "o" là phân lớp chồng lấn, dấu ⊂ chỉ hướng từ lớp con về lớp cha.
+Ký hiệu trong hình: hình chữ nhật là kiểu thực thể, khung đôi là thực thể yếu; hình thoi là kiểu liên kết, hình thoi đôi là liên kết xác định; hình bầu dục gạch chân là khóa, gạch chân đứt là khóa riêng phần; nét đôi là tham gia toàn phần; 1, N, M là tỉ lệ liên kết; vòng tròn "o" là phân lớp chồng lấn, ký hiệu tập con trên đường nối chỉ hướng từ lớp con về lớp cha.
 
 Các kiểu thực thể và thuộc tính ({…} là thuộc tính đa trị):
 
