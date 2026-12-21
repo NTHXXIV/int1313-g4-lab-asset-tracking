@@ -6,15 +6,17 @@
 The template (00-course-docs/INT1313_TX_mẫu Báo cáo Đồ án Môn học.docx) is only read.
 Every new paragraph is a copy of the template placeholder it replaces ("Giới thiệu phần 1.",
 "Nội dung phần 1.1.", the summary paragraph, "[1] Tài liệu tham khảo 1", ...), so font, size,
-indent and alignment stay the template's. No tables, no new styles. The only additions are
-one picture per "![caption](path)" line and *italic* runs in references (the template's [4]
-already uses an italic title).
+indent and alignment stay the template's. No new styles. The only additions are one picture
+per "![caption](path)" line, *italic* runs in references (the template's [4] already uses an
+italic title), and the data dictionary tables of section 3, which the lecturer's documentation
+standard requires (one table per database table, ISO/IEC 11179 columns).
 
 noi-dung.md
   front matter: title, members ("Name | email ; ..."), date (may be empty), version
   "@@ <key>" starts a section; keys: tom-tat, 1, 1.1, 1.2, 2, 2.1, tai-lieu
   each non-empty line = one paragraph; an empty line = one empty paragraph
   lines starting with "<!--" are skipped
+  "%% tu-dien" inserts the data dictionary from 02-design/schema.py (a title line + a table per table)
 After building, the script checks that every paragraph's formatting exists in the template.
 """
 import copy
@@ -37,11 +39,16 @@ TEXT_WIDTH_IN = (12240 - 2 * 1440) / 1440      # Letter, 1 inch margins (templat
 PLACEHOLDER = {                                 # section key -> template placeholder text
     "1": "Giới thiệu phần 1.", "1.1": "Nội dung phần 1.1.", "1.2": "Nội dung phần 1.2.",
     "2": "Giới thiệu phần 2.", "2.1": "Nội dung phần 2.1.",
+    "2.2": "Nội dung phần 2.2.", "2.3": "Nội dung phần 2.3.", "3": "Giới thiệu phần 3",
 }
-HINT_AFTER = {                                  # template guidance line removed once a section is filled
-    "1": "(– tham khảo tài liệu tiêu chuẩn ISO/IEC/IEEE 29148)",
-    "2": "(– tham khảo tài liệu tiêu chuẩn ISO/IEC 19505 / IE Standards)",
-    "2.1": "(– Mô tả chi tiết, kèm các sơ đồ ER/EER)",
+HINT_AFTER = {                                  # template guidance lines removed once a section is filled
+    "1": ["(– tham khảo tài liệu tiêu chuẩn ISO/IEC/IEEE 29148)"],
+    "2": ["(– tham khảo tài liệu tiêu chuẩn ISO/IEC 19505 / IE Standards)"],
+    "2.1": ["(– Mô tả chi tiết, kèm các sơ đồ ER/EER)"],
+    "2.2": ["(– Chuyển đổi lược đồ ER/EER thành lược đồ quan hệ)"],
+    "2.3": ["(– Chứng minh mức độ đạt chuẩn 1NF →  3NF/BCNF cho các lược đồ quan hệ)"],
+    "3": [" [Cung cấp chi tiết siêu dữ liệu mô tả cấu trúc các bảng và các thuộc tính]",
+          "– tham khảo tài liệu ISO/IEC 11179)"],
 }
 
 
@@ -136,6 +143,69 @@ class Builder:
         p.append(r)
         return p
 
+    def table(self, proto, rows, indent_in):
+        """A plain bordered table; every cell paragraph is the template paragraph without its indent."""
+        width = int((TEXT_WIDTH_IN - indent_in) * 1440)
+        # each column fits its longest word (12 pt Times New Roman, in dxa); the spare width goes to the
+        # columns with long text, in proportion to how much they would need on one line
+        span = lambda t: sum(175 if ch.isupper() else 140 if ch in "_()0123456789" else 120 for ch in t) + 300
+        ncol = len(rows[0])
+        minw = [max(span(w) for r in rows for w in (r[c].split() or [""])) for c in range(ncol)]
+        want = [max(span(r[c]) for r in rows) for c in range(ncol)]
+        spare = width - sum(minw)
+        extra = [max(w - m, 0) for w, m in zip(want, minw)]
+        widths = [int(m + spare * e / (sum(extra) or 1)) for m, e in zip(minw, extra)] if spare > 0 \
+            else [int(width * m / sum(minw)) for m in minw]
+        tbl = etree.Element(q("tbl"))
+        pr = etree.SubElement(tbl, q("tblPr"))
+        for tag, attrs in (("tblW", {"w": str(width), "type": "dxa"}),
+                           ("tblInd", {"w": str(int(indent_in * 1440)), "type": "dxa"})):
+            el = etree.SubElement(pr, q(tag))
+            for k, v in attrs.items():
+                el.set(q(k), v)
+        borders = etree.SubElement(pr, q("tblBorders"))
+        for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+            b = etree.SubElement(borders, q(side))
+            for k, v in (("val", "single"), ("sz", "4"), ("space", "0"), ("color", "auto")):
+                b.set(q(k), v)
+        etree.SubElement(pr, q("tblLayout")).set(q("type"), "fixed")
+        grid = etree.SubElement(tbl, q("tblGrid"))
+        for w in widths:
+            etree.SubElement(grid, q("gridCol")).set(q("w"), str(w))
+        cell_proto = copy.deepcopy(proto)
+        ppr = cell_proto.find("w:pPr", NS)
+        for tag in ("ind", "jc"):
+            el = ppr.find(f"w:{tag}", NS)
+            if el is not None:
+                ppr.remove(el)
+        for k, row in enumerate(rows):
+            tr = etree.SubElement(tbl, q("tr"))
+            if k == 0:
+                etree.SubElement(etree.SubElement(tr, q("trPr")), q("tblHeader"))
+            for c, cell in enumerate(row):
+                tc = etree.SubElement(tr, q("tc"))
+                tcw = etree.SubElement(etree.SubElement(tc, q("tcPr")), q("tcW"))
+                tcw.set(q("w"), str(widths[c])), tcw.set(q("type"), "dxa")
+                tc.append(self.clone(cell_proto, cell))
+        return tbl
+
+    def dictionary(self, proto, indent_in):
+        sys.path.insert(0, str(ROOT / "02-design"))
+        from schema import TABLES
+        area = {"A": "mảng A", "B": "mảng B", "C": "mảng C"}
+        head = ["Tên thuộc tính", "Kiểu dữ liệu", "Loại khóa", "Cho phép NULL?", "Giá trị mặc định",
+                "Quy tắc nghiệp vụ / Ràng buộc"]
+        out = []
+        for t in TABLES:
+            note = f" {t.note}." if t.note else ""
+            out.append(self.clone(proto, f"Bảng {t.name} ({t.vi}, {area[t.area]}).{note}"))
+            shown = {"tự tăng (IDENTITY)": "tự tăng", "CURRENT_TIMESTAMP": "thời điểm hiện tại"}
+            rows = [head] + [[c.name, c.type, c.key + (f" → {c.ref}" if c.ref else ""), "Có" if c.null else "Không",
+                              shown.get(c.default, c.default), c.rule] for c in t.cols]
+            out.append(self.table(proto, rows, indent_in))
+            out.append(self.clone(proto, ""))
+        return out[:-1]
+
     def fill(self, proto, lines, italic=False):
         """Replace `proto` with one cloned paragraph per line; returns the last inserted element."""
         ital = None
@@ -149,7 +219,9 @@ class Builder:
         anchor = proto
         for line in lines:
             m = re.fullmatch(r"!\[(.*)\]\((.+)\)", line)
-            if m:
+            if line == "%% tu-dien":
+                new = self.dictionary(proto, indent_in)
+            elif m:
                 new = [self.picture(proto, CONTENT.parent / m.group(2), indent_in), self.clone(proto, m.group(1))]
             else:
                 new = [self.clone(proto, line, ital)]
@@ -192,9 +264,9 @@ class Builder:
         for key, placeholder in PLACEHOLDER.items():
             if key in sections:
                 last = self.fill(self.find(placeholder), sections[key])
-                if key in HINT_AFTER:
+                for expected in HINT_AFTER.get(key, []):
                     hint = last.getnext()
-                    assert text(hint) == HINT_AFTER[key], text(hint)
+                    assert text(hint) == expected, text(hint)
                     self.body.remove(hint)
         if "tai-lieu" in sections:
             refs = [p for p in self.body.iter(q("p")) if re.match(r"\[\d\] (Tài liệu tham khảo \d|…)$", text(p))]
@@ -231,8 +303,9 @@ def check(out):
     known = {signature(p) for p in tmpl.iter(q("p"))}
     known_ppr = {s[0] for s in known}
     known_rpr = {r for s in known for r in s[1:]}
-    bad = [text(p)[:60] for p in outx.iter(q("p"))
-           if signature(p)[0] not in known_ppr or not set(signature(p)[1:]) <= known_rpr]
+    in_table = lambda p: any(a.tag == q("tc") for a in p.iterancestors())
+    bad = [text(p)[:60] for p in outx.iter(q("p")) if not in_table(p)
+           and (signature(p)[0] not in known_ppr or not set(signature(p)[1:]) <= known_rpr)]
     heads = [text(p) for p in tmpl.iter(q("p")) if re.match(r"\s*(\d\.(\d )?|Tài liệu tham khảo|Giới thiệu tóm tắt)", text(p))]
     outt = {text(p) for p in outx.iter(q("p"))}
     missing = [h for h in heads if h not in outt]
