@@ -10,6 +10,7 @@ GITHUB_EVENT_PATH. Only files under WORK_DIRS are reported.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -57,10 +58,28 @@ def changes_by_author(event):
     return result
 
 
-def build_message(name, paths, repo):
+def push_link(event, repo):
+    """(label, url) pointing at what this push brought: the merged PR, the single commit, or the compare view."""
+    shas = pushed_commits(event)
+    for sha in reversed(shas):
+        m = re.match(r"Merge pull request #(\d+)", git("show", "-s", "--format=%s", sha))
+        if m:
+            title = git("show", "-s", "--format=%b", sha).strip().splitlines()
+            label = f"PR #{m.group(1)}" + (f": {title[0]}" if title else "")
+            return label, f"https://github.com/{repo}/pull/{m.group(1)}"
+    if len(shas) == 1:
+        return "", f"https://github.com/{repo}/commit/{shas[0]}"
+    if event.get("compare"):
+        return "", event["compare"]
+    return "", f"https://github.com/{repo}/commits/main"
+
+
+def build_message(name, paths, link):
+    label, url = link
     shown = "\n".join(f"• {p}" for p in paths[:MAX_FILES])
     more = f"\n• … và {len(paths) - MAX_FILES} file khác" if len(paths) > MAX_FILES else ""
-    return f"📥 [CSDL N4] {name} vừa cập nhật:\n{shown}{more}\nhttps://github.com/{repo}/commits/main"
+    head = f"📥 [CSDL N4] {name} vừa cập nhật" + (f" ({label})" if label else "")
+    return f"{head}:\n{shown}{more}\n{url}"
 
 
 def main():
@@ -80,8 +99,9 @@ def main():
     if not changes:
         print("No work files changed, nothing to send")
         return
+    link = push_link(event, repo)
     for name, paths in changes.items():
-        text = build_message(name, paths, repo)
+        text = build_message(name, paths, link)
         if args.dry_run:
             print(f"ZALO:\n{text}\n")
         else:
