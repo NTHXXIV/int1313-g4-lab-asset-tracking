@@ -2,7 +2,7 @@
 title: #4. Hệ thống theo dõi tài sản nghiên cứu & phòng thí nghiệm đại học
 members: Nguyễn Trung Hiếu | hieunt.b25cn040@stu.ptit.edu.vn ; Nguyễn Anh Điệp | diepna.b25dtcn050@stu.ptit.edu.vn ; Y Bươc ÊBan | ebanyb.b25cn041@stu.ptit.edu.vn
 date:
-version: v2.1
+version: v2.2
 ---
 <!-- Nội dung báo cáo. Mỗi "@@ <mục>" thay đoạn giữ chỗ tương ứng trong file mẫu.
 Dựng file Word: python3 report/build_report.py   (xem đầu file build_report.py) -->
@@ -10,7 +10,7 @@ Dựng file Word: python3 report/build_report.py   (xem đầu file build_report
 @@ tom-tat
 Tài liệu này xây dựng cơ sở dữ liệu cho hệ thống theo dõi tài sản nghiên cứu và phòng thí nghiệm đại học (đề tài #4). Hệ thống quản lý bốn nhóm dữ liệu: khoản tài trợ nghiên cứu, thiết bị phòng thí nghiệm, kho hóa chất theo từng lô, và nhật ký ra vào phòng lab của sinh viên, giảng viên, nhân viên. Ràng buộc trọng tâm là chỉ người có chứng chỉ an toàn còn hạn, đúng loại nguy hiểm, mới được nhận hóa chất nguy hiểm; ràng buộc này được kiểm tra trong cơ sở dữ liệu bằng trigger.
 
-Phần 1 trình bày bối cảnh, phạm vi, mục tiêu, yêu cầu người dùng, yêu cầu chức năng và phi chức năng theo ISO/IEC/IEEE 29148, cùng các quy tắc nghiệp vụ và cách dự kiến bảo đảm từng quy tắc. Yêu cầu được đánh mã theo ba mảng: A (con người, chứng chỉ, ra vào lab), B (tài trợ, dự án, thiết bị) và C (phòng lab, hóa chất, tồn kho). Phần 2.1 trình bày mô hình khái niệm theo ký hiệu EER của Elmasri: 16 kiểu thực thể, 17 kiểu liên kết, phân lớp chồng lấn của Người và phân lớp một phần của Hóa chất. Ánh xạ lược đồ, chuẩn hóa, từ điển dữ liệu và cài đặt SQL sẽ có ở các phiên bản sau.
+Phần 1 trình bày bối cảnh, phạm vi, mục tiêu, yêu cầu người dùng, yêu cầu chức năng và phi chức năng theo ISO/IEC/IEEE 29148, cùng các quy tắc nghiệp vụ và cách dự kiến bảo đảm từng quy tắc. Yêu cầu được đánh mã theo ba mảng: A (con người, chứng chỉ, ra vào lab), B (tài trợ, dự án, thiết bị) và C (phòng lab, hóa chất, tồn kho). Phần 2 trình bày mô hình khái niệm theo ký hiệu EER của Elmasri (16 kiểu thực thể, 17 kiểu liên kết, hai phân lớp), ánh xạ sang 19 bảng quan hệ kèm sơ đồ Crow's Foot, và chứng minh các bảng đạt BCNF. Phần 3 là từ điển dữ liệu của 19 bảng. Cài đặt SQL sẽ có ở các phiên bản sau.
 
 @@ 1
 Nhiều phòng thí nghiệm của trường đang quản lý người ra vào, hóa chất và thiết bị bằng sổ tay hoặc bảng tính rời. Cách làm này khó trả lời nhanh những câu hỏi quan trọng: ai đang ở trong phòng khi có cháy hoặc rò rỉ hóa chất, ai đã lấy một hóa chất nguy hiểm và người đó có chứng chỉ phù hợp không, lô hóa chất nào sắp hết hạn, thiết bị nào được mua bằng khoản tài trợ nào. Hệ thống trong đồ án gom các dữ liệu đó vào một cơ sở dữ liệu quan hệ, và đặt các ràng buộc an toàn ngay trong cơ sở dữ liệu.
@@ -108,7 +108,7 @@ BR-C07: Hóa chất nguy hiểm có loại nguy hiểm X chỉ được cất t�
 BR-C03 đến BR-C06 cùng được kiểm tra trong một trigger trước khi thêm phiếu xuất. Đây là ràng buộc trọng tâm của đề tài: chỉ nhân sự có chứng chỉ mới được tiếp cận vật liệu nguy hiểm.
 
 @@ 2
-Thiết kế khái niệm dùng ký hiệu EER của Elmasri và Navathe (chương 3 và 4), vì đề bài yêu cầu dùng phân lớp và tổng quát hóa. Theo hướng dẫn về tiêu chuẩn tài liệu của môn học, khi dùng ký hiệu Elmasri nhóm sẽ bổ sung Phụ lục Ánh xạ chuyển sơ đồ EER sang sơ đồ vật lý theo ký hiệu IE Crow's Foot, cùng với mục 2.2 và 2.3 ở phiên bản v2.2.
+Thiết kế khái niệm dùng ký hiệu EER của Elmasri và Navathe (chương 3 và 4), vì đề bài yêu cầu dùng phân lớp và tổng quát hóa. Theo hướng dẫn về tiêu chuẩn tài liệu của môn học, khi dùng ký hiệu Elmasri nhóm kèm Phụ lục Ánh xạ chuyển sơ đồ EER sang sơ đồ các bảng theo ký hiệu IE Crow's Foot; phụ lục này nằm trong mục 2.2.
 
 @@ 2.1
 Mô hình gồm 16 kiểu thực thể (trong đó Nhật ký ra vào là thực thể yếu), 17 kiểu liên kết và hai phân lớp. Hình 1 là sơ đồ EER của toàn hệ thống. Để sơ đồ đọc được trên một trang, hình chỉ vẽ thuộc tính khóa; thuộc tính đầy đủ của từng thực thể được liệt kê ngay sau hình. Ảnh gốc độ phân giải cao nằm ở 02-design/eer-v2.png trong kho mã của nhóm.
@@ -168,6 +168,58 @@ Giả định và lựa chọn thiết kế:
 – Liên kết M:N "tài trợ" giữa Nhà tài trợ và Dự án nghiên cứu suy ra được từ Khoản tài trợ nên không vẽ trên sơ đồ.
 – Nhà tài trợ không phân lớp: cơ quan và cá nhân tài trợ gần như cùng thuộc tính, nên dùng thuộc tính "loại nhà tài trợ".
 – Mỗi khoản tài trợ thuộc một dự án; một lô cất cố định tại một phòng; một phiếu xuất lấy từ đúng một lô.
+
+@@ 2.2
+Sơ đồ EER ở mục 2.1 được chuyển thành 19 bảng theo các bước ánh xạ của Elmasri và Navathe (chương 9). Tên bảng và tên cột dùng tiếng Anh, dạng snake_case; kiểu dữ liệu theo PostgreSQL. Trong danh sách dưới đây, khóa chính ghi "PK", khóa ngoại ghi "→ bảng được tham chiếu".
+
+Các bước ánh xạ đã dùng:
+– Bước 1 (thực thể thường): mỗi thực thể thành một bảng. Người có thêm khóa thay thế person_id; số CCCD giữ ràng buộc duy nhất để có thể mã hóa và không bị chép sang các bảng khác (NFR-A02).
+– Bước 2 (thực thể yếu): Nhật ký ra vào thành access_log, khóa chính gồm khóa của chủ (person_id) và khóa riêng phần (entered_at).
+– Bước 4 (liên kết 1:N): khóa ngoại đặt ở bảng bên N. Khóa ngoại NOT NULL khi bên N tham gia toàn phần, cho phép NULL khi không (equipment.grant_id, chemical_issue.project_id).
+– Bước 5 (liên kết M:N): hai bảng nối lab_hazard và chemical_hazard, khóa chính là cặp hai khóa ngoại.
+– Bước 6 (thuộc tính đa trị): số điện thoại của Người thành bảng person_phone.
+– Bước 8A (phân lớp): một bảng cho lớp cha và một bảng cho mỗi lớp con; khóa chính của lớp con đồng thời là khóa ngoại tới lớp cha. Chọn 8A vì các lớp con có thuộc tính và liên kết riêng (giảng viên chủ nhiệm dự án, nhân viên phụ trách phòng, hóa chất nguy hiểm có loại nguy hiểm), và vì phân lớp của Người là chồng lấn còn của Hóa chất là một phần.
+– Liên kết suy diễn "tài trợ" giữa Nhà tài trợ và Dự án không thành bảng, vì lấy được qua funding_grant.
+
+Lược đồ quan hệ:
+– Mảng A: person (person_id PK, cccd, full_name, birth_date, email); person_phone (person_id PK → person, phone PK); student (person_id PK → person, student_code, class_name, major); lecturer (person_id PK → person, lecturer_code, academic_degree); staff (person_id PK → person, staff_code, position); certificate (certificate_no PK, person_id → person, hazard_type_id → hazard_type, issued_on, expires_on); access_log (person_id PK → person, entered_at PK, lab_id → lab, exited_at, exit_mode).
+– Mảng B: sponsor (sponsor_id PK, name, sponsor_kind, address, email, phone); project (project_id PK, title, start_date, end_date, planned_budget, lead_lecturer_id → lecturer); funding_grant (grant_id PK, project_id → project, sponsor_id → sponsor, amount, granted_on, description); equipment (equipment_id PK, name, equipment_type, serial_no, purchased_on, purchase_price, status, grant_id → funding_grant, lab_id → lab).
+– Mảng C: lab (lab_id PK, name, building, floor, capacity, manager_id → staff); hazard_type (hazard_type_id PK, name, severity_level, description); lab_hazard (lab_id PK → lab, hazard_type_id PK → hazard_type); chemical (chemical_id PK, name, formula, cas_no, physical_state, unit); hazardous_chemical (chemical_id PK → chemical, un_number, storage_condition, max_issue_qty); chemical_hazard (chemical_id PK → hazardous_chemical, hazard_type_id PK → hazard_type); chemical_lot (lot_id PK, chemical_id → chemical, lab_id → lab, received_on, expires_on, quantity_in); chemical_issue (issue_no PK, lot_id → chemical_lot, person_id → person, project_id → project, issued_at, quantity, purpose).
+
+Phụ lục Ánh xạ: Hình 2 là sơ đồ các bảng theo ký hiệu IE Crow's Foot. Mỗi đường nối là một khóa ngoại; đầu "chân gà" ở bảng chứa khóa ngoại, vòng tròn là "không bắt buộc", vạch là "bắt buộc".
+
+![Hình 2. Phụ lục Ánh xạ: sơ đồ các bảng theo ký hiệu IE Crow's Foot](../02-design/phu-luc-anh-xa.png)
+
+Một số ràng buộc của mô hình EER không thể hiện được bằng cấu trúc bảng, nên sẽ cài đặt riêng: phân lớp toàn phần của Người (ứng dụng thêm người và vai trò trong cùng một giao dịch); hóa chất nguy hiểm phải có ít nhất một loại nguy hiểm (ứng dụng); một người không có hai lượt vào chưa ra (chỉ mục duy nhất có điều kiện); BR-C03 đến BR-C06 (trigger trên chemical_issue).
+
+@@ 2.3
+Phần này liệt kê các phụ thuộc hàm không tầm thường của từng bảng và chứng minh mọi bảng đạt BCNF (do đó đạt 3NF).
+
+Phụ thuộc hàm:
+– person: person_id → cccd, full_name, birth_date, email; cccd → person_id (cccd là khóa ứng viên).
+– student, lecturer, staff: person_id → các thuộc tính còn lại; mã sinh viên, mã giảng viên, mã nhân viên là khóa ứng viên.
+– certificate: certificate_no → person_id, hazard_type_id, issued_on, expires_on.
+– access_log: (person_id, entered_at) → lab_id, exited_at, exit_mode.
+– sponsor, project, funding_grant, equipment, lab, hazard_type, chemical, hazardous_chemical, chemical_lot, chemical_issue: khóa chính một cột → mọi thuộc tính còn lại; equipment.serial_no và chemical.cas_no là khóa ứng viên khi có giá trị.
+– person_phone, lab_hazard, chemical_hazard: không có phụ thuộc hàm không tầm thường, vì mọi thuộc tính đều thuộc khóa.
+
+1NF: mọi thuộc tính đều nguyên tố. Thuộc tính đa trị duy nhất (số điện thoại) đã tách sang person_phone; không có thuộc tính phức hợp.
+
+2NF: các bảng có khóa nhiều cột là person_phone, lab_hazard, chemical_hazard và access_log. Ba bảng đầu không có thuộc tính ngoài khóa. Ở access_log, lab_id, exited_at và exit_mode phụ thuộc vào cả cặp (person_id, entered_at): một người có nhiều lượt vào ở nhiều phòng, và nhiều người có thể vào cùng một thời điểm, nên không phần nào của khóa tự xác định được các thuộc tính này.
+
+3NF và BCNF: trong mọi phụ thuộc hàm ở trên, vế trái là siêu khóa (khóa chính hoặc khóa ứng viên). Không có phụ thuộc bắc cầu qua thuộc tính ngoài khóa, nên mọi bảng đạt BCNF.
+
+Những chỗ thiết kế cố ý tránh để không vi phạm 3NF:
+– chemical_issue không lưu chemical_id hay lab_id; hai giá trị này lấy qua lô (lot_id → chemical_id, lab_id). Lưu thêm sẽ tạo phụ thuộc bắc cầu issue_no → lot_id → chemical_id.
+– chemical_lot không lưu đơn vị tính, vì đơn vị thuộc hóa chất (chemical_id → unit).
+– equipment không lưu project_id, vì dự án lấy qua khoản tài trợ (grant_id → project_id).
+– Các thuộc tính dẫn xuất không lưu: "còn hạn" của chứng chỉ (phụ thuộc vào ngày hôm nay), "số lượng còn lại" của lô và tồn kho theo phòng (tính từ chemical_lot và chemical_issue).
+– Quy tắc BR-A06 (exited_at và exit_mode cùng trống hoặc cùng có giá trị) là ràng buộc CHECK, không phải phụ thuộc hàm.
+
+@@ 3
+Từ điển dữ liệu mô tả 19 bảng theo các nguyên tắc của ISO/IEC 11179: mỗi bảng có một bảng mô tả với các cột Tên thuộc tính, Kiểu dữ liệu, Loại khóa, Cho phép NULL?, Giá trị mặc định, Quy tắc nghiệp vụ / Ràng buộc. Loại khóa: PK là khóa chính, FK là khóa ngoại (kèm bảng được tham chiếu), UQ là khóa ứng viên (ràng buộc UNIQUE). Kiểu dữ liệu theo PostgreSQL. Từ điển này được sinh từ cùng một định nghĩa với sơ đồ Crow's Foot (02-design/schema.py), nên tên, khóa và kiểu dữ liệu khớp nhau.
+
+%% tu-dien
 
 @@ tai-lieu
 Elmasri, R., & Navathe, S. B. (2016). *Fundamentals of database systems* (7th ed.). Pearson.
