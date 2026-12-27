@@ -2,8 +2,14 @@
 -- Đây là ràng buộc trọng tâm của đề: chỉ người có chứng chỉ còn hạn mới được nhận hóa chất nguy hiểm.
 -- Chạy sau 01-tao-bang.sql: psql -d lab_assets -v ON_ERROR_STOP=1 -f 03-sql/02-trigger.sql
 
+-- SECURITY DEFINER: hàm chạy bằng quyền của người tạo hàm, nên kỹ thuật viên chỉ cần quyền INSERT vào
+-- chemical_issue mà trigger vẫn đọc được chứng chỉ, lô và khóa được dòng lô (xem 06-phan-quyen.sql).
+-- search_path cố định để không ai chèn bảng giả vào đường tìm kiếm.
 CREATE OR REPLACE FUNCTION check_chemical_issue() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
 DECLARE
     lot      chemical_lot%ROWTYPE;
     issued   NUMERIC;
