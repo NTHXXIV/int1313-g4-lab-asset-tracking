@@ -4,7 +4,8 @@
 One definition, used for everything that must agree:
   python3 02-design/schema.py dict    -> 02-design/tu-dien-du-lieu.md   (data dictionary, ISO/IEC 11179 columns)
   python3 02-design/schema.py diagram -> 02-design/phu-luc-anh-xa.dot/.png (Crow's Foot diagram, needs Graphviz)
-  python3 02-design/schema.py         -> both
+  python3 02-design/schema.py ddl     -> 03-sql/01-tao-bang.sql         (CREATE TABLE script, PostgreSQL)
+  python3 02-design/schema.py         -> all three
 
 Names follow the repo convention: English, snake_case. Types are PostgreSQL.
 The mapping steps and the normalization proofs are in anh-xa-mang-a/b/c.md.
@@ -26,6 +27,7 @@ class Col:
     default: str = ""
     rule: str = ""
     ref: str = ""            # "table" this FK points to (its primary key)
+    check: str = ""          # SQL CHECK expression on this column
 
 
 @dataclass
@@ -36,6 +38,8 @@ class Table:
     cols: list
     note: str = ""
     many: dict = field(default_factory=dict)  # FK column -> "one_many" when the referenced side participates totally
+    checks: list = field(default_factory=list)   # table-level CHECK expressions
+    indexes: list = field(default_factory=list)  # extra CREATE INDEX statements
 
 
 ID = "INTEGER"
@@ -47,14 +51,14 @@ TABLES = [
     # ---------------- Area A: people, certificates, lab access (Hiếu)
     Table("person", "Người", "A", [
         Col("person_id", ID, "PK", default=AUTO, rule="Khóa thay thế"),
-        Col("cccd", "CHAR(12)", "UQ", rule="Số CCCD, 12 chữ số, duy nhất; mã hóa khi lưu (NFR-A02)"),
+        Col("cccd", "CHAR(12)", "UQ", check="cccd ~ '^[0-9]{12}$'", rule="Số CCCD, 12 chữ số, duy nhất; mã hóa khi lưu (NFR-A02)"),
         Col("full_name", "VARCHAR(100)", rule="Họ tên"),
         Col("birth_date", "DATE", rule="Ngày sinh"),
         Col("email", "VARCHAR(255)", null=True, rule="Email"),
     ], note="Lớp cha của phân lớp chồng lấn, toàn phần"),
     Table("person_phone", "Người: số điện thoại (đa trị)", "A", [
         Col("person_id", ID, "PK, FK", ref="person"),
-        Col("phone", "VARCHAR(15)", "PK", rule="Chỉ chữ số, có thể bắt đầu bằng +"),
+        Col("phone", "VARCHAR(15)", "PK", check="phone ~ '^[+]?[0-9]{8,14}$'", rule="Chỉ chữ số, có thể bắt đầu bằng +"),
     ]),
     Table("student", "Sinh viên", "A", [
         Col("person_id", ID, "PK, FK", ref="person", rule="Lớp con của Người"),
@@ -70,7 +74,7 @@ TABLES = [
     Table("staff", "Nhân viên", "A", [
         Col("person_id", ID, "PK, FK", ref="person", rule="Lớp con của Người"),
         Col("staff_code", "VARCHAR(12)", "UQ", rule="Mã nhân viên"),
-        Col("position", "VARCHAR(30)", rule="Chức vụ: 'kỹ thuật viên', 'quản lý lab'"),
+        Col("position", "VARCHAR(30)", check="position IN ('kỹ thuật viên', 'quản lý lab')", rule="Chức vụ: 'kỹ thuật viên', 'quản lý lab'"),
     ]),
     Table("certificate", "Chứng chỉ", "A", [
         Col("certificate_no", "VARCHAR(20)", "PK", rule="Số chứng chỉ"),
@@ -78,21 +82,25 @@ TABLES = [
         Col("hazard_type_id", "VARCHAR(10)", "FK", ref="hazard_type", rule="Loại nguy hiểm được phép tiếp cận (CHO PHÉP TIẾP CẬN)"),
         Col("issued_on", "DATE", rule="Ngày cấp"),
         Col("expires_on", "DATE", rule="CHECK expires_on > issued_on (BR-A05)"),
-    ], note="\"Còn hạn\" là thuộc tính dẫn xuất, không lưu"),
+    ], note="\"Còn hạn\" là thuộc tính dẫn xuất, không lưu",
+       checks=["expires_on > issued_on"],
+       indexes=["CREATE INDEX idx_certificate_person ON certificate (person_id, hazard_type_id);"]),
     Table("access_log", "Nhật ký ra vào (thực thể yếu)", "A", [
         Col("person_id", ID, "PK, FK", ref="person", rule="Chủ của thực thể yếu (CÓ LƯỢT VÀO)"),
         Col("entered_at", "TIMESTAMP", "PK", rule="Khóa riêng phần: thời điểm vào"),
         Col("lab_id", "VARCHAR(10)", "FK", ref="lab", rule="Phòng (liên kết TẠI)"),
         Col("exited_at", "TIMESTAMP", null=True, rule="CHECK exited_at > entered_at (BR-A01); trống = còn trong phòng"),
-        Col("exit_mode", "VARCHAR(20)", null=True,
+        Col("exit_mode", "VARCHAR(20)", null=True, check="exit_mode IN ('bình thường', 'quên đăng xuất')",
             rule="'bình thường' hoặc 'quên đăng xuất'; trống khi và chỉ khi exited_at trống (BR-A06)"),
-    ], note="Một người không có hai lượt chưa ra cùng lúc (BR-A02): chỉ mục duy nhất trên person_id WHERE exited_at IS NULL"),
+    ], note="Một người không có hai lượt chưa ra cùng lúc (BR-A02): chỉ mục duy nhất trên person_id WHERE exited_at IS NULL",
+       checks=["exited_at > entered_at", "(exited_at IS NULL) = (exit_mode IS NULL)"],
+       indexes=["CREATE UNIQUE INDEX one_open_visit ON access_log (person_id) WHERE exited_at IS NULL;"]),
 
     # ---------------- Area B: funding, projects, equipment (Điệp)
     Table("sponsor", "Nhà tài trợ", "B", [
         Col("sponsor_id", ID, "PK", default=AUTO, rule="Mã nhà tài trợ"),
         Col("name", "VARCHAR(200)", rule="Tên"),
-        Col("sponsor_kind", "VARCHAR(10)", rule="'cơ quan' hoặc 'cá nhân'"),
+        Col("sponsor_kind", "VARCHAR(10)", check="sponsor_kind IN ('cơ quan', 'cá nhân')", rule="'cơ quan' hoặc 'cá nhân'"),
         Col("address", "VARCHAR(255)", null=True, rule="Địa chỉ"),
         Col("email", "VARCHAR(255)", null=True, rule="Email"),
         Col("phone", "VARCHAR(15)", null=True, rule="Số điện thoại"),
@@ -102,14 +110,14 @@ TABLES = [
         Col("title", "VARCHAR(255)", rule="Tên dự án"),
         Col("start_date", "DATE", rule="Ngày bắt đầu"),
         Col("end_date", "DATE", null=True, rule="CHECK end_date > start_date"),
-        Col("planned_budget", MONEY, null=True, rule="Kinh phí dự kiến, CHECK >= 0"),
+        Col("planned_budget", MONEY, null=True, check="planned_budget >= 0", rule="Kinh phí dự kiến, CHECK >= 0"),
         Col("lead_lecturer_id", ID, "FK", ref="lecturer", rule="Giảng viên chủ nhiệm (CHỦ NHIỆM)"),
-    ]),
+    ], checks=["end_date > start_date"]),
     Table("funding_grant", "Khoản tài trợ", "B", [
         Col("grant_id", ID, "PK", default=AUTO, rule="Mã tài trợ"),
         Col("project_id", ID, "FK", ref="project", rule="Dự án nhận (NHẬN, BR-B02)"),
         Col("sponsor_id", ID, "FK", ref="sponsor", rule="Nhà tài trợ cấp (CẤP, BR-B03)"),
-        Col("amount", MONEY, rule="CHECK amount > 0 (BR-B01)"),
+        Col("amount", MONEY, check="amount > 0", rule="CHECK amount > 0 (BR-B01)"),
         Col("granted_on", "DATE", rule="Ngày tài trợ; nằm trong thời gian dự án (BR-B04, ứng dụng)"),
         Col("description", "VARCHAR(255)", null=True, rule="Nội dung tài trợ"),
     ], note="Tên bảng không dùng \"grant\" vì đó là từ khóa SQL"),
@@ -119,8 +127,8 @@ TABLES = [
         Col("equipment_type", "VARCHAR(50)", rule="Loại thiết bị"),
         Col("serial_no", "VARCHAR(50)", "UQ", null=True, rule="Số serial"),
         Col("purchased_on", "DATE", null=True, rule="Ngày mua"),
-        Col("purchase_price", MONEY, null=True, rule="Giá mua, CHECK >= 0"),
-        Col("status", "VARCHAR(10)", default="'tốt'", rule="'tốt', 'hỏng' hoặc 'thanh lý'"),
+        Col("purchase_price", MONEY, null=True, check="purchase_price >= 0", rule="Giá mua, CHECK >= 0"),
+        Col("status", "VARCHAR(10)", default="'tốt'", check="status IN ('tốt', 'hỏng', 'thanh lý')", rule="'tốt', 'hỏng' hoặc 'thanh lý'"),
         Col("grant_id", ID, "FK", ref="funding_grant", null=True, rule="Khoản tài trợ đã mua (MUA BẰNG); trống = ngân sách trường"),
         Col("lab_id", "VARCHAR(10)", "FK", ref="lab", rule="Phòng đặt thiết bị (ĐẶT TẠI)"),
     ]),
@@ -131,13 +139,13 @@ TABLES = [
         Col("name", "VARCHAR(100)", rule="Tên phòng"),
         Col("building", "VARCHAR(20)", rule="Tòa nhà"),
         Col("floor", "SMALLINT", rule="Tầng"),
-        Col("capacity", "SMALLINT", rule="Sức chứa, CHECK capacity > 0"),
+        Col("capacity", "SMALLINT", check="capacity > 0", rule="Sức chứa, CHECK capacity > 0"),
         Col("manager_id", ID, "FK", ref="staff", rule="Nhân viên phụ trách (PHỤ TRÁCH)"),
     ]),
     Table("hazard_type", "Loại nguy hiểm", "C", [
         Col("hazard_type_id", "VARCHAR(10)", "PK", rule="Mã loại nguy hiểm theo GHS, ví dụ 'GHS02'"),
         Col("name", "VARCHAR(100)", rule="Tên loại, ví dụ 'Dễ cháy'"),
-        Col("severity_level", "SMALLINT", rule="CHECK severity_level BETWEEN 1 AND 4 (1 = cao nhất)"),
+        Col("severity_level", "SMALLINT", check="severity_level BETWEEN 1 AND 4", rule="CHECK severity_level BETWEEN 1 AND 4 (1 = cao nhất)"),
         Col("description", "VARCHAR(255)", null=True, rule="Mô tả"),
     ]),
     Table("lab_hazard", "PHÒNG CÓ NGUY CƠ (M:N)", "C", [
@@ -149,14 +157,14 @@ TABLES = [
         Col("name", "VARCHAR(200)", rule="Tên hóa chất"),
         Col("formula", "VARCHAR(50)", null=True, rule="Công thức"),
         Col("cas_no", "VARCHAR(12)", "UQ", null=True, rule="Số CAS; hỗn hợp tự pha có thể không có"),
-        Col("physical_state", "VARCHAR(5)", rule="'rắn', 'lỏng' hoặc 'khí'"),
+        Col("physical_state", "VARCHAR(5)", check="physical_state IN ('rắn', 'lỏng', 'khí')", rule="'rắn', 'lỏng' hoặc 'khí'"),
         Col("unit", "VARCHAR(10)", rule="Đơn vị tính (g, ml, …) cho lô và phiếu xuất"),
     ], note="Lớp cha của phân lớp một phần"),
     Table("hazardous_chemical", "Hóa chất nguy hiểm", "C", [
         Col("chemical_id", ID, "PK, FK", ref="chemical", rule="Lớp con của Hóa chất"),
         Col("un_number", "VARCHAR(6)", rule="Số UN, ví dụ 'UN1830'"),
         Col("storage_condition", "VARCHAR(255)", rule="Điều kiện bảo quản"),
-        Col("max_issue_qty", QTY, rule="Lượng xuất tối đa mỗi lần, CHECK > 0 (BR-C06)"),
+        Col("max_issue_qty", QTY, check="max_issue_qty > 0", rule="Lượng xuất tối đa mỗi lần, CHECK > 0 (BR-C06)"),
     ]),
     Table("chemical_hazard", "HÓA CHẤT CÓ NGUY CƠ (M:N)", "C", [
         Col("chemical_id", ID, "PK, FK", ref="hazardous_chemical"),
@@ -168,17 +176,19 @@ TABLES = [
         Col("lab_id", "VARCHAR(10)", "FK", ref="lab", rule="Phòng cất lô (CẤT TẠI)"),
         Col("received_on", "DATE", rule="Ngày nhập"),
         Col("expires_on", "DATE", rule="CHECK expires_on > received_on (BR-C01)"),
-        Col("quantity_in", QTY, rule="Số lượng nhập, CHECK > 0 (BR-C02)"),
-    ], note="\"Số lượng còn lại\" là thuộc tính dẫn xuất, tính từ chemical_issue"),
+        Col("quantity_in", QTY, check="quantity_in > 0", rule="Số lượng nhập, CHECK > 0 (BR-C02)"),
+    ], note="\"Số lượng còn lại\" là thuộc tính dẫn xuất, tính từ chemical_issue",
+       checks=["expires_on > received_on"]),
     Table("chemical_issue", "Phiếu xuất hóa chất", "C", [
         Col("issue_no", ID, "PK", default=AUTO, rule="Số phiếu"),
         Col("lot_id", ID, "FK", ref="chemical_lot", rule="Lô xuất (XUẤT TỪ)"),
         Col("person_id", ID, "FK", ref="person", rule="Người nhận (LẤY)"),
         Col("project_id", ID, "FK", ref="project", null=True, rule="Dự án dùng (DÙNG CHO); trống = thực hành môn học"),
         Col("issued_at", "TIMESTAMP", default="CURRENT_TIMESTAMP", rule="Thời điểm xuất"),
-        Col("quantity", QTY, rule="CHECK quantity > 0 (BR-C02); BR-C03 đến BR-C06 kiểm tra bằng trigger"),
+        Col("quantity", QTY, check="quantity > 0", rule="CHECK quantity > 0 (BR-C02); BR-C03 đến BR-C06 kiểm tra bằng trigger"),
         Col("purpose", "VARCHAR(255)", null=True, rule="Mục đích"),
-    ], note="Không sửa hay xóa sau khi lập (NFR-C02)"),
+    ], note="Không sửa hay xóa sau khi lập (NFR-C02)",
+       indexes=["CREATE INDEX idx_chemical_issue_lot ON chemical_issue (lot_id);"]),
 ]
 
 BY_NAME = {t.name: t for t in TABLES}
@@ -221,6 +231,53 @@ def dictionary():
     print("wrote 02-design/tu-dien-du-lieu.md")
 
 
+def ddl():
+    """CREATE TABLE script in foreign-key order (a referenced table is created before the tables that use it)."""
+    order, seen = [], set()
+
+    def visit(t):
+        if t.name in seen:
+            return
+        seen.add(t.name)
+        for c in t.cols:
+            if c.ref:
+                visit(BY_NAME[c.ref])
+        order.append(t)
+
+    for t in TABLES:
+        visit(t)
+    out = ["-- 01-tao-bang.sql: tạo 19 bảng của hệ thống (PostgreSQL 14+).",
+           "-- Sinh tự động từ 02-design/schema.py (python3 02-design/schema.py ddl). Sửa ở schema.py, không sửa file này.",
+           "-- Chạy: psql -d lab_assets -v ON_ERROR_STOP=1 -f 03-sql/01-tao-bang.sql",
+           "",
+           "SET client_min_messages = warning;  -- ẩn NOTICE \"does not exist, skipping\" ở lần chạy đầu",
+           "DROP TABLE IF EXISTS " + ", ".join(t.name for t in reversed(order)) + " CASCADE;",
+           ""]
+    for t in order:
+        lines = []
+        for c in t.cols:
+            d = f"    {c.name} {c.type}"
+            if c.default == AUTO:
+                d += " GENERATED ALWAYS AS IDENTITY"
+            elif c.default:
+                d += f" DEFAULT {c.default}"
+            if not c.null:
+                d += " NOT NULL"
+            if c.check:
+                d += f" CHECK ({c.check})"
+            lines.append(d)
+        pk = [c.name for c in t.cols if "PK" in c.key]
+        lines.append(f"    PRIMARY KEY ({', '.join(pk)})")
+        lines += [f"    UNIQUE ({c.name})" for c in t.cols if c.key == "UQ"]
+        lines += [f"    FOREIGN KEY ({c.name}) REFERENCES {c.ref}" for c in t.cols if c.ref]
+        lines += [f"    CHECK ({e})" for e in t.checks]
+        out += [f"-- {t.vi} (mảng {t.area})", f"CREATE TABLE {t.name} (", ",\n".join(lines), ");"]
+        out += t.indexes + [""]
+    path = HERE.parent / "03-sql" / "01-tao-bang.sql"
+    path.write_text("\n".join(out), encoding="utf-8")
+    print("wrote 03-sql/01-tao-bang.sql")
+
+
 def diagram():
     """Crow's Foot (IE) diagram: one box per table, one line per foreign key."""
     fill = {"A": "#dbeafe", "B": "#fef3c7", "C": "#dcfce7"}
@@ -253,8 +310,10 @@ def diagram():
 
 if __name__ == "__main__":
     check()
-    what = sys.argv[1:] or ["dict", "diagram"]
+    what = sys.argv[1:] or ["dict", "diagram", "ddl"]
     if "dict" in what:
         dictionary()
     if "diagram" in what:
         diagram()
+    if "ddl" in what:
+        ddl()
