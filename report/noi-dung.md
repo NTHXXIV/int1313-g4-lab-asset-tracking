@@ -2,7 +2,7 @@
 title: #4. Hệ thống theo dõi tài sản nghiên cứu & phòng thí nghiệm đại học
 members: Nguyễn Trung Hiếu | hieunt.b25cn040@stu.ptit.edu.vn ; Nguyễn Anh Điệp | diepna.b25dtcn050@stu.ptit.edu.vn ; Y Bươc ÊBan | ebanyb.b25cn041@stu.ptit.edu.vn
 date:
-version: v2.2
+version: v3
 ---
 <!-- Nội dung báo cáo. Mỗi "@@ <mục>" thay đoạn giữ chỗ tương ứng trong file mẫu.
 Dựng file Word: python3 report/build_report.py   (xem đầu file build_report.py) -->
@@ -10,7 +10,7 @@ Dựng file Word: python3 report/build_report.py   (xem đầu file build_report
 @@ tom-tat
 Tài liệu này xây dựng cơ sở dữ liệu cho hệ thống theo dõi tài sản nghiên cứu và phòng thí nghiệm đại học (đề tài #4). Hệ thống quản lý bốn nhóm dữ liệu: khoản tài trợ nghiên cứu, thiết bị phòng thí nghiệm, kho hóa chất theo từng lô, và nhật ký ra vào phòng lab của sinh viên, giảng viên, nhân viên. Ràng buộc trọng tâm là chỉ người có chứng chỉ an toàn còn hạn, đúng loại nguy hiểm, mới được nhận hóa chất nguy hiểm; ràng buộc này được kiểm tra trong cơ sở dữ liệu bằng trigger.
 
-Phần 1 trình bày bối cảnh, phạm vi, mục tiêu, yêu cầu người dùng, yêu cầu chức năng và phi chức năng theo ISO/IEC/IEEE 29148, cùng các quy tắc nghiệp vụ và cách dự kiến bảo đảm từng quy tắc. Yêu cầu được đánh mã theo ba mảng: A (con người, chứng chỉ, ra vào lab), B (tài trợ, dự án, thiết bị) và C (phòng lab, hóa chất, tồn kho). Phần 2 trình bày mô hình khái niệm theo ký hiệu EER của Elmasri (16 kiểu thực thể, 17 kiểu liên kết, hai phân lớp), ánh xạ sang 19 bảng quan hệ kèm sơ đồ Crow's Foot, và chứng minh các bảng đạt BCNF. Phần 3 là từ điển dữ liệu của 19 bảng. Cài đặt SQL sẽ có ở các phiên bản sau.
+Phần 1 trình bày bối cảnh, phạm vi, mục tiêu, yêu cầu người dùng, yêu cầu chức năng và phi chức năng theo ISO/IEC/IEEE 29148, cùng các quy tắc nghiệp vụ và cách dự kiến bảo đảm từng quy tắc. Yêu cầu được đánh mã theo ba mảng: A (con người, chứng chỉ, ra vào lab), B (tài trợ, dự án, thiết bị) và C (phòng lab, hóa chất, tồn kho). Phần 2 trình bày mô hình khái niệm theo ký hiệu EER của Elmasri (16 kiểu thực thể, 17 kiểu liên kết, hai phân lớp), ánh xạ sang 19 bảng quan hệ kèm sơ đồ Crow's Foot, và chứng minh các bảng đạt BCNF. Phần 3 là từ điển dữ liệu của 19 bảng. Phần 4 cài đặt cơ sở dữ liệu trên PostgreSQL (bảng, trigger, view, index, 12 truy vấn phức tạp, bài đo hiệu năng), và phần 5 trình bày 21 bài kiểm tra ràng buộc cùng phân quyền theo vai trò.
 
 @@ 1
 Nhiều phòng thí nghiệm của trường đang quản lý người ra vào, hóa chất và thiết bị bằng sổ tay hoặc bảng tính rời. Cách làm này khó trả lời nhanh những câu hỏi quan trọng: ai đang ở trong phòng khi có cháy hoặc rò rỉ hóa chất, ai đã lấy một hóa chất nguy hiểm và người đó có chứng chỉ phù hợp không, lô hóa chất nào sắp hết hạn, thiết bị nào được mua bằng khoản tài trợ nào. Hệ thống trong đồ án gom các dữ liệu đó vào một cơ sở dữ liệu quan hệ, và đặt các ràng buộc an toàn ngay trong cơ sở dữ liệu.
@@ -220,6 +220,85 @@ Những chỗ thiết kế cố ý tránh để không vi phạm 3NF:
 Từ điển dữ liệu mô tả 19 bảng theo các nguyên tắc của ISO/IEC 11179: mỗi bảng có một bảng mô tả với các cột Tên thuộc tính, Kiểu dữ liệu, Loại khóa, Cho phép NULL?, Giá trị mặc định, Quy tắc nghiệp vụ / Ràng buộc. Loại khóa: PK là khóa chính, FK là khóa ngoại (kèm bảng được tham chiếu), UQ là khóa ứng viên (ràng buộc UNIQUE). Kiểu dữ liệu theo PostgreSQL. Từ điển này được sinh từ cùng một định nghĩa với sơ đồ Crow's Foot (02-design/schema.py), nên tên, khóa và kiểu dữ liệu khớp nhau.
 
 %% tu-dien
+
+@@ 4
+Cơ sở dữ liệu được cài đặt trên PostgreSQL (bản 14 trở lên). Mã SQL theo SQLStyle.guide: từ khóa viết hoa, tên bảng và tên cột dạng snake_case, thụt lề rõ cho JOIN và truy vấn con. Toàn bộ script nằm trong thư mục 03-sql của kho mã nhóm và chạy theo thứ tự: 01-tao-bang (bảng), 02-trigger, 03-du-lieu-mau, 04-view, 05-truy-van, 06-phan-quyen, 07-kiem-tra, 08-hieu-nang. Lệnh tạo bảng được sinh tự động từ cùng định nghĩa với từ điển dữ liệu ở phần 3 (02-design/schema.py), nên tên, khóa và kiểu dữ liệu ở hai nơi luôn khớp nhau.
+
+@@ 4.1
+Bảng (01-tao-bang.sql). Script tạo 19 bảng theo thứ tự khóa ngoại (bảng được tham chiếu tạo trước), mỗi bảng có khóa chính, khóa ngoại, ràng buộc UNIQUE cho khóa ứng viên và ràng buộc CHECK cho các quy tắc nghiệp vụ. Ví dụ bảng chứng chỉ:
+CREATE TABLE certificate (certificate_no VARCHAR(20) NOT NULL, person_id INTEGER NOT NULL, hazard_type_id VARCHAR(10) NOT NULL, issued_on DATE NOT NULL, expires_on DATE NOT NULL, PRIMARY KEY (certificate_no), FOREIGN KEY (person_id) REFERENCES person, FOREIGN KEY (hazard_type_id) REFERENCES hazard_type, CHECK (expires_on > issued_on));
+
+Lựa chọn kiểu dữ liệu:
+– Khóa thay thế dùng INTEGER GENERATED ALWAYS AS IDENTITY (tự tăng); mã có ý nghĩa ngoài đời giữ dạng chuỗi (số chứng chỉ, mã phòng, mã loại nguy hiểm theo GHS).
+– Tiền dùng NUMERIC(15,2) và số lượng hóa chất dùng NUMERIC(10,3), vì kiểu số thực (REAL, FLOAT) làm tròn sai.
+– Ngày dùng DATE, thời điểm vào, ra, xuất dùng TIMESTAMP; số CCCD dùng CHAR(12) kèm CHECK chỉ gồm 12 chữ số.
+– Các giá trị liệt kê (chức vụ, cách kết thúc lượt vào, loại nhà tài trợ, tình trạng thiết bị, trạng thái vật lý) dùng VARCHAR kèm CHECK ... IN (...).
+
+Ràng buộc đặc biệt:
+– BR-A06 dùng CHECK trên hai cột: (exited_at IS NULL) = (exit_mode IS NULL).
+– BR-A02 (một người không có hai lượt vào chưa ra) dùng chỉ mục duy nhất có điều kiện, điều mà UNIQUE thông thường không làm được: CREATE UNIQUE INDEX one_open_visit ON access_log (person_id) WHERE exited_at IS NULL;
+– Khóa ngoại giữ hành vi mặc định là chặn xóa dòng đang được tham chiếu, để không mất dấu vết khi xóa người hay nhà tài trợ.
+
+Trigger (02-trigger.sql). Hàm check_chemical_issue chạy BEFORE INSERT trên chemical_issue, cho từng dòng, và hủy lệnh bằng RAISE EXCEPTION khi phiếu vi phạm. Các bước kiểm tra:
+– Khóa dòng lô (SELECT ... FOR UPDATE) để hai phiếu xuất cùng lúc không cùng vượt lượng còn lại.
+– BR-C03: tổng lượng đã xuất của lô cộng lượng xin xuất không vượt lượng nhập.
+– BR-C04: thời điểm xuất nằm trong khoảng từ ngày nhập đến hạn sử dụng của lô.
+– Nếu hóa chất là hóa chất nguy hiểm: BR-C06 kiểm tra lượng xuất tối đa mỗi lần; BR-C05 tìm loại nguy hiểm của hóa chất mà người nhận không có chứng chỉ còn hạn vào thời điểm xuất (truy vấn NOT EXISTS trên certificate). Nếu có, phiếu bị từ chối và thông báo nêu rõ loại nguy hiểm còn thiếu.
+Hàm khai báo SECURITY DEFINER với search_path cố định, để người chỉ có quyền INSERT vào chemical_issue (kỹ thuật viên) vẫn qua được các bước kiểm tra cần đọc chứng chỉ và lô. Vì kiểm tra nằm trong cơ sở dữ liệu, mọi cách ghi dữ liệu đều bị chặn như nhau (NFR-C01).
+
+View (04-view.sql):
+– v_budget_by_grant: mỗi khoản tài trợ, tổng giá mua thiết bị đã mua bằng khoản đó và số tiền còn lại.
+– v_access_history (FR-A06): lịch sử ra vào kèm danh sách loại nguy hiểm của phòng mà người đó không có chứng chỉ còn hạn tại thời điểm vào; trống nghĩa là lượt vào đúng BR-A04.
+– v_lot_stock: lượng còn lại của từng lô, tính từ lượng nhập trừ tổng các phiếu xuất (thuộc tính dẫn xuất, không lưu).
+
+Index: ngoài index tự có của khóa chính và UNIQUE, nhóm thêm index cho các cột trigger và truy vấn hay dùng: certificate (person_id, hazard_type_id), chemical_issue (lot_id), và chỉ mục duy nhất có điều kiện one_open_visit. Index (lab_id, entered_at) trên access_log được đánh giá riêng ở mục 4.2.
+
+Dữ liệu mẫu (03-du-lieu-mau.sql) gồm 20 người (hai người có hai vai trò), 36 chứng chỉ, 4 phòng, 25 lượt ra vào (4 người đang ở trong phòng), 5 nhà tài trợ, 5 dự án, 8 khoản tài trợ, 12 thiết bị, 11 hóa chất trong 14 lô và 26 phiếu xuất. Mọi phiếu xuất được chèn sau khi đã có trigger, nên đều thỏa các quy tắc; khi soạn dữ liệu, trigger đã bắt được một phiếu sai (người nhận thiếu chứng chỉ GHS08).
+
+@@ 4.2
+Truy vấn nâng cao (05-truy-van.sql). Nhóm viết 12 truy vấn, mỗi mảng 4 truy vấn, mỗi truy vấn trả lời một yêu cầu của người dùng và dùng bảng của mảng khác. Kết quả dưới đây chạy trên dữ liệu mẫu.
+– Q1 (FR-A05): mỗi phòng có bao nhiêu người đang ở trong, so với sức chứa, và ai quản lý. LEFT JOIN, COUNT, GROUP BY.
+– Q2 (FR-A03): chứng chỉ sẽ hết hạn trong 30 ngày tới, kèm số lần người đó đã nhận hóa chất thuộc loại nguy hiểm tương ứng. Truy vấn con tương quan có COUNT.
+– Q3 (BR-A04): ai có chứng chỉ còn hạn cho mọi loại nguy hiểm của phòng A2-301. Phép chia bằng hai lớp NOT EXISTS; kết quả 3 người.
+– Q4 (FR-A06): những lượt vào sai quy định, đếm theo người, kèm vai trò. NOT EXISTS lồng trong EXISTS, COUNT, CASE; tìm ra đúng hai người cố ý vi phạm trong dữ liệu mẫu.
+– Q5 (FR-B05, FR-B06): mỗi dự án: chủ nhiệm, số nhà tài trợ, kinh phí đã nhận so với dự kiến. LEFT JOIN, COUNT(DISTINCT), SUM; dự án chưa có tài trợ vẫn hiện với 0.
+– Q6 (FR-B10): thiết bị mua bằng tài trợ theo phòng, tổng giá trị trên 100 triệu, kèm người quản lý phòng. JOIN, SUM, HAVING.
+– Q7: chủ nhiệm dự án không có chứng chỉ an toàn còn hạn nào. NOT EXISTS, GROUP BY.
+– Q8 (FR-B07, FR-B08): tổng tiền mỗi nhà tài trợ theo năm và phần trăm trên tổng của năm. SUM, GROUP BY, hàm cửa sổ SUM(...) OVER (PARTITION BY năm).
+– Q9 (FR-C06, FR-C07): lô đã hết hạn còn hàng hoặc sắp hết hạn trong 30 ngày, kèm quản lý phòng. Truy vấn con tổng hợp trong FROM để tránh đếm trùng.
+– Q10 (FR-C08): lượng hóa chất nguy hiểm mỗi người đã nhận, theo hóa chất, kèm vai trò. JOIN với bảng lớp con, SUM, GROUP BY.
+– Q11 (FR-C09): lượng hóa chất xuất cho từng dự án, kèm chủ nhiệm và kinh phí đã nhận. LEFT JOIN, COUNT, truy vấn con vô hướng (tránh nhân đôi khi JOIN hai quan hệ 1:N).
+– Q12 (BR-C05): với mỗi hóa chất nguy hiểm, số người hôm nay đủ chứng chỉ để nhận. Phép chia lồng trong truy vấn con có COUNT.
+
+Bài đo hiệu năng (08-hieu-nang.sql). Script sinh 300.000 lượt ra vào (20 người, 4 phòng, khoảng 3 năm), rồi đo truy vấn "lịch sử ra vào của phòng A2-302 trong tháng 6/2024" (dùng khi điều tra sự cố) bằng EXPLAIN ANALYZE, trước và sau khi tạo index (lab_id, entered_at). Script chạy trong giao dịch và hủy ở cuối, nên dữ liệu không đổi.
+– Không có index: PostgreSQL quét toàn bảng song song (Parallel Seq Scan), thời gian thực thi khoảng 24 đến 32 ms.
+– Có index: PostgreSQL dùng Bitmap Index Scan trên idx_access_log_lab_time, thời gian thực thi khoảng 0,5 đến 0,6 ms.
+– Cả hai lần trả về cùng 2.055 dòng; với index, truy vấn nhanh hơn khoảng 40 đến 50 lần (đo 3 lần). Đổi lại, mỗi lượt vào mới phải cập nhật thêm một index, nên nhóm chỉ thêm index cho các truy vấn thường dùng.
+
+@@ 5
+Phần này kiểm tra rằng các ràng buộc và trigger thật sự chặn được dữ liệu sai, và thiết lập quyền truy cập theo vai trò người dùng. Hai script 07-kiem-tra.sql và 06-phan-quyen.sql chạy được nhiều lần; bài kiểm tra chạy trong giao dịch và hủy ở cuối.
+
+@@ 5.1
+Mỗi bài kiểm tra chạy một lệnh cố tình sai qua một hàm hỗ trợ: hàm chạy lệnh, bắt lỗi, và so mã lỗi SQLSTATE (ví dụ 23514 là vi phạm CHECK) hoặc nội dung thông báo với lỗi mong đợi. Đúng lỗi thì in PASS, lệnh lọt qua hoặc lỗi khác thì dừng với FAIL. Kết quả: 21/21 bài PASS.
+– Mảng A: chứng chỉ có ngày hết hạn trước ngày cấp (BR-A05); giờ ra trước giờ vào (BR-A01); có cách kết thúc mà chưa có giờ ra (BR-A06); mở lượt vào thứ hai khi lượt đầu chưa ra (BR-A02, bị chỉ mục one_open_visit chặn); CCCD sai định dạng; CCCD trùng.
+– Mảng B: khoản tài trợ bằng 0 (BR-B01); khoản tài trợ cho dự án không tồn tại (khóa ngoại, BR-B02); khoản tài trợ thiếu nhà tài trợ (NOT NULL, BR-B03); tình trạng thiết bị không hợp lệ; xóa nhà tài trợ đang có khoản tài trợ (khóa ngoại chặn xóa).
+– Mảng C, các quy tắc của trigger: xuất quá lượng còn lại của lô (BR-C03); xuất từ lô đã hết hạn (BR-C04); người nhận thiếu chứng chỉ (BR-C05, thông báo nêu rõ thiếu loại GHS05); vượt lượng xuất tối đa (BR-C06); lô có hạn sử dụng trước ngày nhập (BR-C01).
+– Bài đối chứng: một phiếu xuất hợp lệ phải được ghi.
+– Phân quyền: kỹ thuật viên đọc số CCCD; quản lý lab sửa hoặc xóa phiếu xuất; sinh viên đọc nhật ký ra vào. Cả bốn đều nhận lỗi permission denied.
+
+@@ 5.2
+Quyền được gán cho vai trò, và người dùng thật được gán vào vai trò (GRANT g4_lab_technician TO <tên đăng nhập>), nên đổi người không phải sửa quyền. Mỗi vai trò chỉ có quyền cần dùng (quyền tối thiểu); trước hết thu hồi mọi quyền mặc định: REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC. Vai trò trong PostgreSQL dùng chung cho cả máy chủ nên có tiền tố g4_.
+– g4_lab_manager (quản lý lab): xem mọi bảng; thêm, sửa người, chứng chỉ, phòng, hóa chất, lô, lượt ra vào; lập phiếu xuất.
+– g4_lab_technician (kỹ thuật viên): xem danh mục, chứng chỉ, lô, nhật ký; ghi lượt vào, nhập lô, lập phiếu xuất; chỉ được sửa hai cột exited_at, exit_mode của access_log để đóng lượt vào.
+– g4_research_office (cán bộ quản lý nghiên cứu, tài chính): thêm, sửa nhà tài trợ, dự án, khoản tài trợ, thiết bị; xem v_budget_by_grant.
+– g4_lecturer (giảng viên): xem dự án, ngân sách, lịch sử ra vào, tồn kho.
+– g4_student (sinh viên): chỉ xem danh mục phòng, loại nguy hiểm, hóa chất.
+– g4_auditor (kiểm toán, điều tra sự cố): đọc mọi bảng trừ số CCCD.
+
+Hai yêu cầu phi chức năng được bảo đảm bằng phân quyền:
+– NFR-A02: chỉ quản lý lab xem được số CCCD. Các vai trò khác được cấp quyền theo cột, ví dụ: GRANT SELECT (person_id, full_name, birth_date, email) ON person TO g4_lab_technician; Mã hóa số CCCD khi lưu trữ chưa cài đặt trong phiên bản này.
+– NFR-C02: phiếu xuất không sửa, không xóa. Không vai trò nào có UPDATE hoặc DELETE trên chemical_issue: REVOKE UPDATE, DELETE ON chemical_issue FROM ...;
+Các thiết lập này được kiểm chứng bằng bốn bài kiểm tra phân quyền ở mục 5.1 (dùng SET ROLE để chạy lệnh dưới từng vai trò).
 
 @@ tai-lieu
 Elmasri, R., & Navathe, S. B. (2016). *Fundamentals of database systems* (7th ed.). Pearson.

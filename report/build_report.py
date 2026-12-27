@@ -40,6 +40,8 @@ PLACEHOLDER = {                                 # section key -> template placeh
     "1": "Giới thiệu phần 1.", "1.1": "Nội dung phần 1.1.", "1.2": "Nội dung phần 1.2.",
     "2": "Giới thiệu phần 2.", "2.1": "Nội dung phần 2.1.",
     "2.2": "Nội dung phần 2.2.", "2.3": "Nội dung phần 2.3.", "3": "Giới thiệu phần 3",
+    "4": "Giới thiệu phần 4.", "4.1": "Nội dung phần 4.1.", "4.2": "Nội dung phần 4.2.",
+    "5": "Giới thiệu phần 5.", "5.1": "Nội dung phần 5.1.", "5.2": "Nội dung phần 5.2.",
 }
 HINT_AFTER = {                                  # template guidance lines removed once a section is filled
     "1": ["(– tham khảo tài liệu tiêu chuẩn ISO/IEC/IEEE 29148)"],
@@ -49,6 +51,11 @@ HINT_AFTER = {                                  # template guidance lines remove
     "2.3": ["(– Chứng minh mức độ đạt chuẩn 1NF →  3NF/BCNF cho các lược đồ quan hệ)"],
     "3": [" [Cung cấp chi tiết siêu dữ liệu mô tả cấu trúc các bảng và các thuộc tính]",
           "– tham khảo tài liệu ISO/IEC 11179)"],
+    "4.2": ["(Advanced Queries & Performance Test Cases)"],
+}
+HINT_BEFORE = {                                 # guidance lines that sit just above the placeholder
+    "5.1": "(Mô tả các bài kiểm tra và cách thực hiện cho thấy các ràng buộc đã ngăn chặn được thao tác chèn dữ liệu không hợp lệ)",
+    "5.2": "(Role-Based Access Control (RBAC) – các lệnh GRANT/REVOKE)",
 }
 
 
@@ -263,7 +270,12 @@ class Builder:
             self.fill(self.find("Nhóm tóm tắt nội dung tài liệu"), sections["tom-tat"])
         for key, placeholder in PLACEHOLDER.items():
             if key in sections:
-                last = self.fill(self.find(placeholder), sections[key])
+                proto = self.find(placeholder)
+                if key in HINT_BEFORE:
+                    hint = proto.getprevious()
+                    assert text(hint) == HINT_BEFORE[key], text(hint)
+                    self.body.remove(hint)
+                last = self.fill(proto, sections[key])
                 for expected in HINT_AFTER.get(key, []):
                     hint = last.getnext()
                     assert text(hint) == expected, text(hint)
