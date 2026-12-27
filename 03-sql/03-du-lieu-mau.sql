@@ -116,11 +116,21 @@ INSERT INTO certificate (certificate_no, person_id, hazard_type_id, issued_on, e
     ('CC-023', 20, 'GHS08', '2026-02-01', '2028-02-01'),
     ('CC-024', 6,  'GHS02', '2025-08-01', '2027-08-01'),
     ('CC-025', 6,  'GHS06', '2025-08-01', '2027-08-01'),
-    ('CC-026', 6,  'GHS08', '2025-08-01', '2027-08-01');
+    ('CC-026', 6,  'GHS08', '2025-08-01', '2027-08-01'),
+    ('CC-027', 1,  'GHS08', '2025-03-01', '2027-03-01'),
+    ('CC-028', 4,  'GHS03', '2025-11-15', '2027-11-15'),
+    ('CC-029', 4,  'GHS08', '2025-11-15', '2027-11-15'),
+    ('CC-030', 2,  'GHS06', '2026-01-10', '2027-06-30'),
+    ('CC-031', 2,  'GHS08', '2026-01-10', '2027-06-30'),
+    ('CC-032', 8,  'GHS06', '2026-02-20', '2028-02-20'),
+    ('CC-033', 8,  'GHS08', '2026-02-20', '2028-02-20'),
+    ('CC-034', 10, 'GHS06', '2026-03-05', '2027-09-05'),
+    ('CC-035', 10, 'GHS08', '2026-03-05', '2027-09-05'),
+    ('CC-036', 13, 'GHS08', '2026-09-01', '2027-09-01');
 
 -- Nhật ký ra vào: lượt đã ra, lượt "quên đăng xuất" (đóng lúc 22h00), và 4 người đang ở trong phòng.
--- BR-A04 (vào phòng cần chứng chỉ cho mọi loại nguy hiểm) kiểm tra ở ứng dụng, nên vài lượt ở đây cố ý vi phạm
--- để truy vấn kiểm tra lượt vào sai quy định có kết quả.
+-- BR-A04 (vào phòng cần chứng chỉ cho mọi loại nguy hiểm) kiểm tra ở ứng dụng. Hai người cố ý vi phạm để truy vấn
+-- kiểm tra có kết quả: Trần Thu Hà (9) vào A2-301 thiếu GHS03, GHS08; Lý Bảo Sơn (18) vào A2-302 thiếu GHS06.
 INSERT INTO access_log (person_id, entered_at, lab_id, exited_at, exit_mode) VALUES
     (1,  '2026-12-14 07:30', 'A2-301', '2026-12-14 17:00', 'bình thường'),
     (9,  '2026-12-14 08:05', 'A2-301', '2026-12-14 11:30', 'bình thường'),
